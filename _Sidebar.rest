@@ -1,4 +1,4 @@
-* `Home <wiki/>`_
-* `Installation <wiki/Installation>`_
-* `Quick Start <wiki/Quick-Start>`_
-* `Getting Started Tutorial <wiki/Getting-Started-Tutorial>`_
+* `Home </>`_
+* `Installation </Installation>`_
+* `Quick Start </Quick-Start>`_
+* `Getting Started Tutorial </Getting-Started-Tutorial>`_
