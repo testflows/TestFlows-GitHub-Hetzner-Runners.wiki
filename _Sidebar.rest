@@ -15,3 +15,4 @@
 * `Specifying Standby Runners <Specifying-Standby-Runners>`_
 * `Specifying Logger Configuration <Specifying-Logger-Configuration>`_
 * `Listing All Current Servers <Listing-All-Current-Servers>`_
+* `Opening The SSH Client To The Server <Opening-The-SSH-Client-To-The-Server>`_
