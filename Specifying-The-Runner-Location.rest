@@ -1,0 +1,13 @@
+By default, the default location of the server where the runner will be running is not specified. You can use the **--default-location**
+option to force a specific default server location.
+
+You can also use the **in-{name}** runner label to specify the server location for a specific job. Where **{name}** must be a valid
+`Hetzner Cloud location <https://docs.hetzner.com/cloud/general/locations/>`_ name such as *ash* for US, Ashburn, VA or
+*fsn1* for Germany, Falkenstein.
+
+For example,
+
+.. code-block:: yaml
+
+   job-name:
+      runs-on: [self-hosted, type-cx11, in-ash]
