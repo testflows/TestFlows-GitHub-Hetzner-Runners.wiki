@@ -1,4 +1,4 @@
-* `Home`_
+* `Home <>`_
 * `Installation <wiki/Installation>`_
 * `Quick Start <wiki/Quick-Start>`_
 * `Getting Started Tutorial <wiki/Getting-Started-Tutorial>`_
