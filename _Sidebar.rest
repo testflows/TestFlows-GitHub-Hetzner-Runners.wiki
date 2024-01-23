@@ -16,4 +16,5 @@
 * `Specifying Logger Configuration <Specifying-Logger-Configuration>`_
 * `Listing All Current Servers <Listing-All-Current-Servers>`_
 * `Opening The SSH Client To The Server <Opening-The-SSH-Client-To-The-Server>`_
+* `Using a Configuration File <Using-a-Configuration-File>`_
 * `Deleting All Runners and Their Servers <Deleting-All-Runners-and-Their-Servers>`_
