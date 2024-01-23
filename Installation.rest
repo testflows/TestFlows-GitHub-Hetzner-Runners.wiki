@@ -29,3 +29,14 @@ If your **PATH** is missing this folder on Ubuntu, modify your *~/.profile* and 
       if [ -d "$HOME/.local/bin" ] ; then
           PATH="$HOME/.local/bin:$PATH"
       fi
+
+=========================
+Installation from Sources
+=========================
+
+For development, you can install from sources as follows:
+
+.. code-block:: bash
+
+   git clone https://github.com/testflows/testflows-github-hetzner-runners.git
+   ./package && ./install
