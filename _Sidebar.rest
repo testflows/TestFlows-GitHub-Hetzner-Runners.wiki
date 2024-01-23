@@ -13,3 +13,4 @@
 * `Specifying The Runner Image <Specifying-The-Runner-Image>`_
 * `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_
 * `Specifying Standby Runners <Specifying-Standby-Runners>`_
+* `Specifying Logger Configuration <Specifying-Logger-Configuration>`_
