@@ -1,0 +1,19 @@
+You can list all currently created servers using the **list** command.
+This command will show all the servers that start with the *github-hetzner-runner* prefix in their name.
+
+For example,
+
+.. code-block:: bash
+
+   github-hetzner-runners list
+
+::
+
+   Using config file: /home/user/.github-hetzner-runners/config.yaml
+   11:40:40 🍀 Logging in to Hetzner Cloud
+   11:40:40 🍀 Getting a list of servers
+   ❌ off        github-hetzner-runner-5811138574-15753659850
+   ❌ off        github-hetzner-runner-recycle-1691595565.5396028
+   ❌ off        github-hetzner-runner-recycle-1691595478.7024605
+   ❌ off        github-hetzner-runner-5811138574-15753660130
+   ❌ off        github-hetzner-runner-recycle-1691595481.196499
