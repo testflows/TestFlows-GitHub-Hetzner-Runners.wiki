@@ -22,3 +22,4 @@
 * `Specifying Additional SSH Keys <Specifying-Additional-SSH-Keys>`_
 * `Running as a Service <Running-as-a-Service>`_
 * `Running as a Cloud Service <Running-as-a-Cloud-Service>`_
+* `Scaling Up Runners <Scaling-Up-Runners>`_
