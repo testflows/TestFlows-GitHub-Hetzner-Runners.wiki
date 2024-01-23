@@ -3,3 +3,4 @@
 * `Quick Start <Quick-Start>`_
 * `Getting Started Tutorial <Getting-Started-Tutorial>`_
 * `Basic Configuration <Basic-Configuration>`_
+* `Specifying the Maximum Number of Runners <Specifying-the-Maximum-Number-of-Runners>`_
