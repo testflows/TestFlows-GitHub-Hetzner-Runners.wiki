@@ -12,3 +12,4 @@
 * `Specifying The Runner Location <Specifying-The-Runner-Location>`_
 * `Specifying The Runner Image <Specifying-The-Runner-Image>`_
 * `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_
+* `Specifying Standby Runners <Specifying-Standby-Runners>`_
