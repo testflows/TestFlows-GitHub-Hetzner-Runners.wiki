@@ -1,0 +1,11 @@
+By default, the program uses the following environment variables:
+
+* **GITHUB_TOKEN**
+* **GITHUB_REPOSITORY**
+* **HETZNER_TOKEN**
+
+or you can specify these values using the following options:
+
+* **--github-token**
+* **--github-repository**
+* **--hetzner-token**
