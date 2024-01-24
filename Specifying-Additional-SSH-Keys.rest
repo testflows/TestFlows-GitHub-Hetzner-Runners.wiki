@@ -4,7 +4,7 @@ This is needed in cases where there is more than one user that should have acces
 
 :✋ Note:
    Additional SSH keys can only be defined using a configuration file.
-   See `Using a Configuration File`_ for more details.
+   See `Using a Configuration File <Using-a-Configuration-File>`_ for more details.
 
 Note that the additional SSH keys are defined using only the public key. This enables additional users to hold the matching private key
 to connect to the servers.
