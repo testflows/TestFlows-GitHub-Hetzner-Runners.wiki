@@ -3,7 +3,7 @@ Powered Off Servers
 -------------------
 
 The program scales down runners by first cleaning up powered-off servers. The scaled-down service relies on the fact
-that the `startup <#the-start-up-script>`_ script starts an ephemeral runner that will pick up only 1 job and then power itself off after the job is complete.
+that the `startup <Scaling-Up-Runners#the-start-up-script>`_ script starts an ephemeral runner that will pick up only 1 job and then power itself off after the job is complete.
 
 The powered-off servers are deleted after the **max-powered-off-time** interval, which
 can be specified using the **--max-powered-off-time** option, which by default is set to *20* sec.
