@@ -2,7 +2,7 @@ You can define standby runner groups to always be ready to pick up your jobs usi
 
 :✋ Note:
    Standby runner groups can only be defined using a configuration file.
-   See `Using a Configuration File`_ for more details.
+   See `Using a Configuration File <Using-a-Configuration-File>`_ for more details.
 
 Standby runners are always active and allow jobs to be picked up immediately.
 
