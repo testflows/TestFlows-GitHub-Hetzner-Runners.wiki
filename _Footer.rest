@@ -1,4 +1,8 @@
-.. image:: https://raw.githubusercontent.com/testflows/TestFlows-ArtWork/master/images/logo_grafana.png
+------
+
+*Project is developed and maintained by*
+
+.. image:: https://raw.githubusercontent.com/testflows/TestFlows-ArtWork/master/images/logo_small.png
    :width: 300px
    :align: center
    :target: https://testflows.com
