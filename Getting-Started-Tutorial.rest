@@ -9,7 +9,7 @@ for a GitHub repository and a Hetzner Cloud project that you'll create.
 Installing TestFlows Github Runners
 -----------------------------------
 
-❶ Before we get started, you will need to install **testflows.github.hetzner.runners** Python package. See the `Installation <wiki/Installation>`_ section for more details.
+❶ Before we get started, you will need to install **testflows.github.hetzner.runners** Python package. See the `Installation <Installation>`_ section for more details.
 
 .. code-block:: bash
 
@@ -155,7 +155,7 @@ With the GitHub repository and GitHub and Hetzner Cloud tokens in hand, we can d
 to the Hetzner Cloud instance. This way, the service is not running on your local machine.
 
 During the deployment, we'll create a **github-hetzner-runners** instance in your Hetzner Cloud project on which the service will be running.
-See the `Running as a Cloud Service <wiki/Running-as-a-Cloud-Service>`_ section for details.
+See the `Running as a Cloud Service <Running-as-a-Cloud-Service>`_ section for details.
 
 ❶ To deploy the service run the **github-hetzner-runners cloud deploy** command and specify your
 GitHub repository, GitHub, and Hetzner Cloud tokens using
@@ -196,7 +196,7 @@ As you can see, our job was executed and completed using our own self-hosted run
 :✋ Note:
 
    If you run into any issues, you can check the cloud service log using the
-   **github-hetzner-runners cloud log -f** command. For other cloud service commands, see the `Running as a Cloud Service <wiki/Running-as-a-Cloud-Service>`_ section.
+   **github-hetzner-runners cloud log -f** command. For other cloud service commands, see the `Running as a Cloud Service <Running-as-a-Cloud-Service>`_ section.
 
    .. code-block:: bash
 
