@@ -68,3 +68,36 @@ Prerequisites
 * Python >= 3.7
 * `Hetzner Cloud <https://www.hetzner.com/cloud>`_ account
 * GitHub API token with admin privileges to manage self-hosted runners
+
+=================
+Table of Contents
+=================
+
+* `Home <Home>`_
+* `Installation <Installation>`_
+* `Quick Start <Quick-Start>`_
+* `Getting Started Tutorial <Getting-Started-Tutorial>`_
+* `Basic Configuration <Basic-Configuration>`_
+* `Specifying the Maximum Number of Runners <Specifying-the-Maximum-Number-of-Runners>`_
+* `Specifying the Maximum Number of Runners Used in Workflow a Run <Specifying-the-Maximum-Number-of-Runners-Used-in-Workflow-a-Run>`_
+* `Recycling Powered‐Off Servers <Recycling-Powered‐Off-Servers>`_
+* `Skipping Jobs <Skipping-Jobs>`_
+* `Jobs That Require the Docker Engine <Jobs-That-Require-the-Docker-Engine>`_
+* `Specifying The Runner Type <Specifying-The-Runner-Type>`_
+* `Specifying The Runner Location <Specifying-The-Runner-Location>`_
+* `Specifying The Runner Image <Specifying-The-Runner-Image>`_
+* `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_
+* `Specifying Standby Runners <Specifying-Standby-Runners>`_
+* `Specifying Logger Configuration <Specifying-Logger-Configuration>`_
+* `Listing All Current Servers <Listing-All-Current-Servers>`_
+* `Opening The SSH Client To The Server <Opening-The-SSH-Client-To-The-Server>`_
+* `Deleting All Runners and Their Servers <Deleting-All-Runners-and-Their-Servers>`_
+* `Using a Configuration File <Using-a-Configuration-File>`_
+* `Specifying SSH Key <Specifying-SSH-Key>`_
+* `Specifying Additional SSH Keys <Specifying-Additional-SSH-Keys>`_
+* `Running as a Service <Running-as-a-Service>`_
+* `Running as a Cloud Service <Running-as-a-Cloud-Service>`_
+* `Scaling Up Runners <Scaling-Up-Runners>`_
+* `Scaling Down Runners <Scaling-Down-Runners>`_
+* `Handling Failing Conditions <Handling-Failing-Conditions>`_
+* `Program Options <Program-Options>`_
