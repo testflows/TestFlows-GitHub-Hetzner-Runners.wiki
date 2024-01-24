@@ -1,5 +1,5 @@
-For jobs that require Docker to be installed, you can use the standard `Hetzner Docker CE application: <https://docs.hetzner.com/cloud/apps/list/docker-ce/>`_
-which can be specified using the **image-** label. See `Specifying the Runner Image`_ for more details about specifying custom runner images.
+For jobs that require Docker to be installed, you can use the standard `Hetzner Docker CE application <https://docs.hetzner.com/cloud/apps/list/docker-ce/>`_
+which can be specified using the **image-** label. See `Specifying the Runner Image <Specifying-the-Runner-Image>`_ for more details about specifying custom runner images.
 
 For example
 
