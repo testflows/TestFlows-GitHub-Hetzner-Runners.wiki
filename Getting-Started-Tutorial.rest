@@ -155,7 +155,7 @@ With the GitHub repository and GitHub and Hetzner Cloud tokens in hand, we can d
 to the Hetzner Cloud instance. This way, the service is not running on your local machine.
 
 During the deployment, we'll create a **github-hetzner-runners** instance in your Hetzner Cloud project on which the service will be running.
-See the `Running as a Cloud Service`_ section for details.
+See the `Running-as-a-Cloud-Service`_ section for details.
 
 ❶ To deploy the service run the **github-hetzner-runners cloud deploy** command and specify your
 GitHub repository, GitHub, and Hetzner Cloud tokens using
