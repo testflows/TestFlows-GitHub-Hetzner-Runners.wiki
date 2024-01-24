@@ -23,3 +23,4 @@
 * `Running as a Service <Running-as-a-Service>`_
 * `Running as a Cloud Service <Running-as-a-Cloud-Service>`_
 * `Scaling Up Runners <Scaling-Up-Runners>`_
+* `Scaling Down Runners <Scaling-Down-Runners>`_
