@@ -56,14 +56,3 @@ scripts/custom.sh
 
    job-name:
       runs-on: [self-hosted, setup-custom]
-
-
-
-
-You can specify different x64 server instance type by using the **type-{name}** runner label.
-The **{name}** must be a valid `Hetzner Cloud server type <https://www.hetzner.com/cloud>`_
-name such as *cx11*, *cpx21* etc.
-
-For example, to use an AMD, 3 vCPU, 4GB RAM shared-cpu x64 instance, you can define the **runs-on**
-as follows:
-
