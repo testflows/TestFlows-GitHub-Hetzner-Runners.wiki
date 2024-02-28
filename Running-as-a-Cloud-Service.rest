@@ -231,7 +231,7 @@ Instead, it is stopped before the upgrade and then started back up
 Changing Cloud Service Options
 ------------------------------
 
-If you need to change cloud service options such as the **--setup-script** or the **--max-runners** etc.,
+If you need to change cloud service options such as the **--scripts** or the **--max-runners** etc.,
 you can keep the existing server and use **cloud redeploy** command.
 
 .. code-block:: bash
