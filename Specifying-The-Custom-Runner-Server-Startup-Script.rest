@@ -17,3 +17,27 @@ You can apply your custom scripts using the **--scripts** option as follows:
 .. code-block:: bash
 
     github-hetzner-runners --scripts ./scripts
+
+--------------------------------------
+Job Specific Custom Startup Script
+--------------------------------------
+
+The default server startup script is **startup-x64.sh** for the x64 architecture and **startup-arm64.sh** for the ARM64 architecture.
+However, you can use the **startup-{name}** label to
+select any custom script inside the `scripts` directory that you can specify using the **--scripts** option.
+Where the `{name}` shall match the `{name}.sh` file inside the `scripts` folder.
+
+:✋ Note:
+   Note the `.sh` extension is assumed for the script `{name}`.
+
+For example,
+
+```bash
+scripts/
+scripts/custom.sh
+```
+
+.. code-block:: yaml
+
+   job-name:
+      runs-on: [self-hosted, startup-custom]
