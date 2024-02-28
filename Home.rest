@@ -97,6 +97,7 @@ Table of Contents
 * `Specifying The Runner Location <Specifying-The-Runner-Location>`_
 * `Specifying The Runner Image <Specifying-The-Runner-Image>`_
 * `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_
+* `Specifying The Custom Runner Server Startup Script <Specifying-The-Custom-Runner-Server-Startup-Script>`_
 * `Specifying Standby Runners <Specifying-Standby-Runners>`_
 * `Specifying Logger Configuration <Specifying-Logger-Configuration>`_
 * `Listing All Current Servers <Listing-All-Current-Servers>`_
