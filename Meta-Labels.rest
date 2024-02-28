@@ -22,8 +22,8 @@ github-hetzner-runners --meta-labels test-arm "self-hosted,type-cax21,image-arm-
 
 will define the following two meta-labels:
 
-*  *test-arm** that will use the lables `self-hosted,type-cax21,image-arm-system-ubuntu-22.04`
-*  *test-x86** that will use the lables `self-hosted,type-cpx21,image-x86-system-ubuntu-22.04`
+*  **test-arm** that will map to `[self-hosted, type-cax21, image-arm-system-ubuntu-22.04]`
+*  **test-x86** that will map to `[self-hosted, type-cpx21, image-x86-system-ubuntu-22.04]`
 
 Once meta-labels are defined, you can use them to request a runner with the corresponding labels.
 
