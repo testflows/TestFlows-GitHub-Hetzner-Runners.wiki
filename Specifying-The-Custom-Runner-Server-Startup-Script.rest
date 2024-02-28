@@ -1,0 +1,19 @@
+You can specify a custom runner server startup script using the **--scripts** option which
+can be used to specify a path to the folder that contains all your custom runner server scripts.
+
+For example, you can create a local folder called `scripts` and add your custom `startup-x64.sh`
+and `startup-arm64.sh` that will overwrite the default `setup-x64.sh` and `setup-arm64.sh` scripts that are defined in
+`testflows/github/hetzner/runners/scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+and `testflows/github/hetzner/runners/scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_.
+
+```bash
+mkdir scripts
+```
+
+Then, inside the `scripts` folder you can place your custom `setup-x64.sh` and `setup-arm64.sh` scripts.
+
+You can apply your custom scripts using the **--scripts** option as follows:
+
+.. code-block:: bash
+
+    github-hetzner-runners --scripts ./scripts
