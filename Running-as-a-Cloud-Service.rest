@@ -48,7 +48,8 @@ The **deploy** command will use the following default values:
 :image:
    *x86:system:ubuntu-22.04*
 
-The **cloud deploy** command uses the following setup script.
+The **cloud deploy** command uses the following setup script defined in
+`testflows/github/hetzner/runners/scripts/deploy/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/deploy/setup.sh>`_
 
 :setup script:
    .. code-block:: bash
