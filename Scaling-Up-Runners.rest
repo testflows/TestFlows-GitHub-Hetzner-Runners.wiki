@@ -5,7 +5,14 @@ For each such job, a corresponding Hetzner Cloud server instance is created with
 
    github-hetzner-runner-{job.run_id}-{job.id}
 
-The server is configured using the default **setup** and **startup** scripts. The runner's name is set
+The server is configured using the default **setup** and **startup** scripts.
+The default **setup.sh** script is defined in
+`testflows/github/hetzner/runners/scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_.
+The default **startup-x64.sh** and **startup-arm64.sh** scripts are defined in
+`testflows/github/hetzner/runners/scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+and `testflows/github/hetzner/runners/scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_.
+
+The runner's name is set
 to be the same as the server name so that servers can be deleted for any unused runner that, for some reason
 does not pick up a job for which it was created within the **max-unused-runner-time** period.
 
@@ -78,6 +85,11 @@ The Setup Script
 
 The **setup** script creates and configures a **runner** user that has **sudo** privileges.
 
+The default **setup.sh** script is defined in
+`testflows/github/hetzner/runners/scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_.
+
+You can specify a custom setup script if needed. See `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_.
+
 :Setup:
 
    .. code-block:: bash
@@ -98,6 +110,12 @@ The Start-up Script
 
 The **startup** script installs the GitHub Actions runner. After installation, it configures the runner to start in an *--ephemeral* mode.
 The *--ephemeral* mode causes the runner to exit as soon as it completes a job. After the runner exits, the server is powered off.
+
+The default **startup-x64.sh** and **startup-arm64.sh** scripts are defined in
+`testflows/github/hetzner/runners/scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+and `testflows/github/hetzner/runners/scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_.
+
+You can specify a custom startup script if needed. See `Specifying The Custom Runner Server Startup Script <Specifying-The-Custom-Runner-Server-Startup-Script>`_.
 
 :✋ Note:
    The **startup** script is executed as a **ubuntu** user, and therefore you must use **sudo** for any commands that need *root* privileges.
