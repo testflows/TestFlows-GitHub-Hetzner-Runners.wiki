@@ -1,8 +1,17 @@
-You can specify a custom runner server setup script using the **--setup-script** option.
+You can specify a custom runner server setup script using the **--scripts** option which
+can be used to specify a path to the folder that contains all your custom runner server scripts.
 
-For example,
+For example, you can create a local folder called `scripts` and add your custom `setup.sh`
+that will overwrite the default `setup.sh` script that is defined in
+`testflows/github/hetzner/runners/scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_.
 
-:custom_setup.sh:
+```bash
+mkdir scripts
+```
+
+Then, inside the `scripts` folder you can place your custom `setup.sh`. For example,
+
+:scripts/setup.sh:
    .. code-block:: bash
 
       #!/bin/bash
@@ -19,7 +28,8 @@ For example,
       apt-get -y update
       apt-get -y install ca-certificates curl gnupg lsb-release python3-pip git unzip
 
-:command:
-   .. code-block:: bash
+You can apply your custom scripts using the **--scripts** option as follows:
 
-      github-hetzner-runners --setup-script ./custom_setup.sh
+.. code-block:: bash
+
+    github-hetzner-runners --scripts ./scripts
