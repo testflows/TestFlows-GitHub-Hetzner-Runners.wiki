@@ -59,28 +59,28 @@ The following options are supported:
 * **--label-prefix prefix**
   support type, image, and location job labels with the specified prefix
 
-> ✅ New in >= 1.6
-* **--meta-labels name label,... --max-labels name label,...**
+* ✅ New in >= 1.6  
+  **--meta-labels name label,... --max-labels name label,...**
   runner meta label that will be expanded to a list of given labels
 
 * **-w count, --workers count**
   number of concurrent workers, default: *10*
 
-> ✅ New in >= 1.6
-* **--scripts path**
+* ✅ New in >= 1.6  
+  **--scripts path**
   path to the folder that contains custom server scripts
 
-> ❌ Deprecated in >= 1.6. Use `--scripts instead`.
-> * **--setup-script path**
->  path to the custom server setup script
+* > ❌ Deprecated in >= 1.6, use `--scripts instead`  
+  >  * **--setup-script path** 
+  >    path to the custom server setup script
 
-> ❌ Deprecated in >= 1.6. Use `--scripts instead`
-> * **--startup-x64-script path**
->  path to the custom server startup script
+* > ❌ Deprecated in >= 1.6, use `--scripts instead`
+  > * **--startup-x64-script path**
+  >   path to the custom server startup script
 
-> ❌ Deprecated in >= 1.6. Use `--scripts instead`
-> * **--startup-arm64-script path**
->  path to the custom ARM64 server startup script
+* > ❌ Deprecated in >= 1.6, use `--scripts instead`
+  > * **--startup-arm64-script path**
+  >   path to the custom ARM64 server startup script
 
 * **--max-powered-off-time sec**
   maximum time after which a powered-off server is deleted, default: *60* sec
