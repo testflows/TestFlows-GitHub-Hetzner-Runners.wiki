@@ -1,0 +1,11 @@
+You can disable the default setup or startup scripts using the **setup-none** and **startup-none** runner labels.
+
+For example,
+
+.. code-block:: yaml
+
+   job-name:
+      runs-on: [self-hosted, setup-none, startup-none]
+
+The default *none.sh* script is located at `testflows/github/hetzner/runners/scripts/none.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/none.sh>`_
+but could be overwritten using the **--scripts** option.
