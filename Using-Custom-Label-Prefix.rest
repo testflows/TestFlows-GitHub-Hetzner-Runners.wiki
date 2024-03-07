@@ -14,8 +14,22 @@ For example, let's add the `my-` prefix to all the labels.
 
    github-hetzner-runners --label-prefix "my-"
 
-Now instead of using `type-{name}`, `in-{name}`, `image-{architecture}-{type}-{name}`, `setup-{name}`, and `startup-{name}`
-labels for your jobs you must use `my-type-{name}`, `my-in-{name}`, `my-image-{architecture}-{type}-{name}`, `my-setup-{name}`, and `my-startup-{name}`
+Now instead of using
+
+* **type-{name}**
+* **in-{name}**
+* **image-{architecture}-{type}-{name}**
+* **setup-{name}**
+* **startup-{name}**
+
+labels for your jobs you must use
+
+* **my-type-{name}**
+* **my-in-{name}**
+* **my-image-{architecture}-{type}-{name}**
+* **my-setup-{name}**
+* **my-startup-{name}**
+
 labels instead.
 
 ```yaml
