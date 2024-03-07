@@ -92,7 +92,7 @@ Table of Contents
 * `Specifying the Maximum Number of Runners Used in Workflow a Run <Specifying-the-Maximum-Number-of-Runners-Used-in-Workflow-a-Run>`_
 * `Recycling Powered‐Off Servers <Recycling-Powered‐Off-Servers>`_
 * `Skipping Jobs <Skipping-Jobs>`_
-* `Using Custom Label Prefix Jobs <Using-Custom-Label-Prefix>`_
+* `Using Custom Label Prefix <Using-Custom-Label-Prefix>`_
 * `Jobs That Require the Docker Engine <Jobs-That-Require-the-Docker-Engine>`_
 * `Specifying The Runner Type <Specifying-The-Runner-Type>`_
 * `Specifying The Runner Location <Specifying-The-Runner-Location>`_
