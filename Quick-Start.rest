@@ -6,6 +6,15 @@ Set environment variables corresponding to your GitHub repository and Hetzner Cl
    export GITHUB_REPOSITORY=testflows/testflows-github-hetzner-runners
    export HETZNER_TOKEN=GJzdc...
 
+:✋ Note:
+   By default, the **--with-label** is set to **self-hosted** to match only the jobs that contain the *self-hosted* label.
+   Therefore, your job must have the **self-hosted** label for the runner to be created.
+
+   ```yaml
+   job-name:
+     runs-on: [self-hosted]
+   ```
+
 Then, start the **github-hetzner-runners** program:
 
 .. code-block:: bash
