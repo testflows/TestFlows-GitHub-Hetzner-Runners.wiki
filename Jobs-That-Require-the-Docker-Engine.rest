@@ -16,3 +16,7 @@ For example
 
       job-name:
          runs-on: [self-hosted, type-cax11, image-arm-app-docker-ce]
+
+Another alternative is to use custom server setup script.
+See `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_ for more details
+and an example `setup-docker.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup-docker.sh>`_ script.
