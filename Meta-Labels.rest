@@ -11,13 +11,13 @@ replaced by other supported labels, such as:
 * `setup-{name}`. See `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_.
 * `startup-{name}`. See `Specifying The Custom Runner Server Startup Script <Specifying The Custom Runner Server Startup Script>`_.
 
-The meta labels can be defined using the **--meta-labels** option.
+The meta labels can be defined using the **--meta-label** option.
 More than one meta label can be defined.
 
 For example,
 
 ```bash
-github-hetzner-runners --meta-labels test-arm "self-hosted,type-cax21,image-arm-system-ubuntu-22.04" --meta-labels test-x86 "self-hosted,type-cpx21,image-x86-system-ubuntu-22.04"
+github-hetzner-runners --meta-label test-arm "self-hosted,type-cax21,image-arm-system-ubuntu-22.04" --meta-label test-x86 "self-hosted,type-cpx21,image-x86-system-ubuntu-22.04"
 ```
 
 will define the following two meta labels:

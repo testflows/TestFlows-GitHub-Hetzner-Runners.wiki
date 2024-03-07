@@ -52,16 +52,15 @@ The following options are supported:
 * **--max-runners-in-workflow-run count**
   maximum number of runners allowed to be created for a single workflow run, default: not set
 
-* **--with-label label**
-  only create runners for jobs that have the specified label,
-  by default, jobs are not skipped, and runners will be created for any queued job
+* **--with-label label --with-label ...**
+  only create runners for jobs that have the specified label, default: self-hosted
 
 * **--label-prefix prefix**
   support type, image, and location job labels with the specified prefix
 
 * ✅ New in >= 1.6  
 
-  * **--meta-labels name label,... --max-labels name label,...**
+  * **--meta-label name label,... --max-label name label,...**
     runner meta label that will be expanded to a list of given labels
 
 * **-w count, --workers count**
