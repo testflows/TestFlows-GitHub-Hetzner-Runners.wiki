@@ -1,0 +1,24 @@
+The **github-hetzner-runners** supports the following custom job labels:
+
+* `type-{name}`. See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
+* `in-{name}`. See `Specifying The Runner Location <Specifying-The-Runner-Location>`_.
+* `image-{architecture}-{type}-{name}`. See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
+* `setup-{name}`. See `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_.
+* `startup-{name}`. See `Specifying The Custom Runner Server Startup Script <Specifying The Custom Runner Server Startup Script>`_.
+
+However, you can specify a custom prefix for these labels using the **--label-prefix** option.
+
+For example, let's add the `my-` prefix to all the labels.
+
+.. code-block:: bash
+
+   github-hetzner-runners --label-prefix "my-"
+
+Now instead of using `type-{name}`, `in-{name}`, `image-{architecture}-{type}-{name}`, `setup-{name}`, and `startup-{name}`
+labels for your jobs you must use `my-type-{name}`, `my-in-{name}`, `my-image-{architecture}-{type}-{name}`, `my-setup-{name}`, and `my-startup-{name}`
+labels instead.
+
+```yaml
+job-name:
+  runs-on: [self-hosted, my-type-cpx11]
+```
