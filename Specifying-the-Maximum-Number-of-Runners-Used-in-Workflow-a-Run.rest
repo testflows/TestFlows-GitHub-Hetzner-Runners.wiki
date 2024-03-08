@@ -7,46 +7,6 @@ is not defined.
    to queued workflow run jobs, and this is why the **--max-runners-in-workflow-run** option will not behave
    as one would intuitively expect.
 
-:💡 Workaround:
-   To avoid jobs stealing runners that were created for other jobs, you could potentially specify unique labels for
-   each job or share a common unique label between all the jobs in a given workflow.
-   Any label name can be used, as unknown labels will be ignored, but the runners that are created will have the requested labels.
- 
-   However, this will only work if all your jobs include a unique label. Any job that, for example,
-   just requests the **self-hosted** label will be able to steal a runner that has a unique label,
-   given that the job can be assigned to any runner that has matching labels even if the runner has more labels that
-   the job requires. **Therefore, use this workaround with caution as it goes against the logic of how GitHub Actions
-   prefers to assign jobs to runners**.
-   
-   For example, 
-   
-   Jobs can't steal each other's runners
-
-   .. code-block:: yaml
-
-      name: Workflow that uses unique labels per job
-      on: [push]
-      jobs:
-        my-job-1:
-          runs-on: [self-hosted, my-unique-job-label-1]
-        my-job-2:
-          runs-on: [self-hosted, my-unique-job-label-2]
- 
-   Jobs can steal each other's runners, but they can't steal runners from another workflow
-   if all the jobs in that other workflow use a unique label:
-
-   .. code-block:: yaml
-
-      name: Workflow that uses the same unique label for all the jobs inside this workflow
-      on: [push]
-      jobs:
-        my-job-1:
-          runs-on: [self-hosted, my-unique-workflow-label]
-        my-job-2:
-          runs-on: [self-hosted, my-unique-workflow-label]
- 
-
-
 If you set the **--max-runners-in-workflow-run** to some value *X*, then **github-hetzner-runners**
 will create the *X * number of queued workflow runs* runners. How these runners will be allocated by
 GitHub is out of our control. Therefore, the more runs queued-up, the more runners will be created, up to the **--max-runners**
