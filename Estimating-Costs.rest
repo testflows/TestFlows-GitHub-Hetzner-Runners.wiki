@@ -42,16 +42,16 @@ can be manually modified using the **--ipv4** and **--ipv6** options.
     * **--ipv6 price**
       IPv6 price per hour, default: 0.0000
 
-Cost estimator only shows typical worst-case and best-case scenarios. 
+The cost estimator only shows typical worst-case and best-case scenarios. 
 
 :❗Warning:
-   The actual costs can very significantly due various factors, including but not limited to the following:
+   The actual costs can vary significantly due to various factors, including but not limited to the following:
 
-   * time it takes to setup and delete the server
-   * failures to delete old servers
-   * failures in server setup
-   * disabling server recycling
-   * differences in prices between now and when the job was actually executed
+   * Time it takes to set up and delete the server
+   * Failures to delete old servers
+   * Failures in server setup
+   * Disabling server recycling
+   * Differences in prices between now and when the job was actually executed
    * etc.
 
 Also,
