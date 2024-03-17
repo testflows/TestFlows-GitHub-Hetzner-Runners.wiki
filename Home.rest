@@ -60,6 +60,7 @@ Features
 * supports limiting the maximum number of runners created for each workflow run
 * supports efficient GitHub API usage using HTTP caching and conditional requests
 * supports meta labels to keep your job label list short
+* supports estimating the cost of a job, a run, or a set of runs
 
 ===========
 Limitations
