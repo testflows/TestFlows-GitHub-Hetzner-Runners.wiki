@@ -114,4 +114,5 @@ Table of Contents
 * `Scaling Down Runners <Scaling-Down-Runners>`_
 * `Handling Failing Conditions <Handling-Failing-Conditions>`_
 * `Meta Labels <Meta-Labels>`_
+* `Estimating Costs <Estimating-Costs>`_
 * `Program Options <Program-Options>`_
