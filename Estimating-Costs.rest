@@ -85,14 +85,13 @@ duration.total_seconds() * price
 and gives the idealized cost assuming the server is utilized *100%* and absolutely no time is wasted
 in setting up a server or switching between the jobs.
 
-The actual costs will vary and in typical cases should somewhere between the worst-case and best-case
-scenarios.
+The actual costs will vary, and in typical cases, they should be somewhere between the worst-case and best-case scenarios.
 
 ============
 Unknown jobs
 ============
 
-The number of jobs and their duration for which costs could not be estimated will reflected as follows:
+The number of jobs and their duration, for which costs could not be estimated, will be reflected as follows:
 
 ```bash
 unknown_jobs: 1
@@ -103,8 +102,8 @@ unknown_duration: 0:00:11
 Saving output to a file
 =======================
 
-You can save the output of any **estimate** commands to a file using the **-o, --output**.
-The contents of the file will be in the YAML format.
+You can save the output of any **estimate** commands to a file using the **-o, --output** option.
+The contents of the file will be in YAML format.
 
 For example,
 
