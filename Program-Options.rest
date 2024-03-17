@@ -58,18 +58,14 @@ The following options are supported:
 * **--label-prefix prefix**
   support type, image, and location job labels with the specified prefix
 
-* ✅ New in >= 1.6  
-
-  * **--meta-label name label,... --max-label name label,...**
-    runner meta label that will be expanded to a list of given labels
+* **--meta-label name label,... --max-label name label,...** (✅ New in >= 1.6) 
+  runner meta label that will be expanded to a list of given labels
 
 * **-w count, --workers count**
   number of concurrent workers, default: *10*
 
-* ✅ New in >= 1.6  
-
-  * **--scripts path**
-    path to the folder that contains custom server scripts
+* **--scripts path** (✅ New in >= 1.6)
+  path to the folder that contains custom server scripts
 
 * ❌ Deprecated in >= 1.6, use **--scripts** instead
 
@@ -119,6 +115,54 @@ The following options are supported:
 
     * **ssh**
       ssh to a server
+
+    * **estimate** (✅ New in >= 1.7)
+      cost estimator commands
+
+      * **-o path, --output path**
+        save estimate into the given file using the YAML format
+
+      * **--ipv4 price**
+        IPv4 price per hour, default: 0.0008
+
+      * **--ipv6 price**
+        IPv6 price per hour, default: 0.0000
+
+      * **run**
+        run cost estimator
+   
+        * **id**
+          run id
+
+        * **--attempt number**
+          attempt number
+      
+      * **job**
+        job cost estimator
+
+        * **id**
+          job id
+      
+      * **runs**
+        runs cost estimator
+
+        * **--actor name**
+          actor name
+
+        * **--branch name**
+          branch name
+  
+        * **--event name**
+          event name
+
+        * **--status {queued,in_progress,completed,success,failure,neutral,cancelled,skipped,timed_out,action_required}**
+          status value
+
+        * **--exclude-pull-requests**
+          exclude pull requests
+
+        * **--head-sha value**
+          head SHA value
 
     * **cloud**
       cloud service commands
