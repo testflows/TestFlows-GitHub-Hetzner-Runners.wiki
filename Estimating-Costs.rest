@@ -5,7 +5,7 @@ Estimating Costs
 :✅ Available:
     >= 1.7
 
-You can get an estimated cost for a job, a run or a set of runs using the **estimate** command.
+You can get an estimated cost for a job, a run, or a set of runs using the **estimate** command.
 The estimator will show typical worst-case and best-case cost scenarios.
 
 :❗Warning:
