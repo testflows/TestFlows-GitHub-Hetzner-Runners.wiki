@@ -12,7 +12,7 @@ The estimator will show typical worst-case and best-case cost scenarios.
    Manual monitoring is required to make sure server instances are cleaned up properly
    and costs are kept under control.
 
-The cost estimator works using the new runner names which include server type and server location
+The cost estimator works using the new runner names, which include server type and server location
 in the runner name.
 
 :Runner name:
