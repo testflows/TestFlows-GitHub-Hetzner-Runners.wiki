@@ -57,7 +57,7 @@ The cost estimator only shows typical worst-case and best-case scenarios.
 Also,
 
 :❗Warning:
-    The server setup and tear-down time is not included in the calculations.
+    The server setup and tear-down time are not included in the calculations.
 
 ========================
 How costs are calculated
@@ -73,7 +73,7 @@ How costs are calculated
 math.ceil(duration.total_seconds() / 3600) * 3600 * price
 ```
 
-and gives the cost assuming the server usage is billed per hour and is not reused for any other jobs, therefore
+and gives the cost assuming the server usage is billed per hour and is not reused for any other jobs; therefore,
 the duration of the job is rounded to the nearest hour.
 
 **The best-case scenario is calculated as follows:**
