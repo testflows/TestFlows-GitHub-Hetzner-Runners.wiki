@@ -220,7 +220,7 @@ For example,
     github-hetzner-runners estimate run 8315964014
 
 
-Optionally, if you want to get an estimate for specific *attempt*, you can specify the attempt
+Optionally, if you want to get an estimate for a specific *attempt*, you can specify the attempt
 number using the **--attempt** option.
 
 For example,
@@ -258,7 +258,7 @@ You can specify the following options to select specific runs:
     * **--head-sha value**
       head SHA value
 
-The command will show estimates for one run at a time and you will have to press `Ctrl-D` to continue to the next run.
+The command will show estimates for one run at a time, and you will have to press `Ctrl-D` to continue to the next run.
 
 For example,
 
