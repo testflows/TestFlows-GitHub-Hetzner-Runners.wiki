@@ -132,14 +132,14 @@ For example,
               runner_group_name: Default
               workflow_name: vzakaznikov is testing out GitHub Actions 🚀
               estimate:
-                worst: null
-                best: null
+                worst: 0.006000
+                best: 0.000018
           total_jobs: 1
           total_duration: 0:00:11
-          unknown_jobs: 1
-          unknown_duration: 0:00:11
-          worst_estimate: 0
-          best_estimate: 0
+          unknown_jobs: 0
+          unknown_duration: 0:00:00
+          worst_estimate: 0.006000
+          best_estimate: 0.000018
     
 ===============
 Command Options
