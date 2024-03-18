@@ -8,6 +8,8 @@ Estimating Costs
 You can get an estimated cost for a job, a run, or a set of runs using the **estimate** command.
 The estimator will show typical worst-case and best-case cost scenarios.
 
+All costs are in Euros (€).
+
 :❗Warning:
    Manual monitoring is required to make sure server instances are cleaned up properly
    and costs are kept under control.
@@ -64,6 +66,8 @@ Also,
 ========================
 How costs are calculated
 ========================
+
+:✋ Note: All costs are in Euros (€).
 
 :✋ Note:
     Costs are estimated using the latest server prices that are pulled up from Hetzner Cloud during the command execution.
