@@ -67,11 +67,10 @@ Also,
 How costs are calculated
 ========================
 
-:✋ Note: All costs are in Euros (€).
-
 :✋ Note:
     Costs are estimated using the latest server prices that are pulled up from Hetzner Cloud during the command execution.
     Therefore, any differences in prices between when the job was actually executed and the current prices are not accounted for.
+    All costs are in Euros (€).
 
 **The typical worst-case scenario is calculated as follows:**
 
