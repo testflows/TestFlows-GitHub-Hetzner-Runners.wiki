@@ -32,6 +32,8 @@ Calculating costs for runs created by versions `<= 1.7` is not supported.
 
 Costs are estimated using the latest server prices that are pulled up from Hetzner Cloud during the command execution.
 
+The costs of the server used to run the cloud service are not included.
+
 The costs for IPv4 and IPv6 addresses are fixed at `0.0008` and `0.0000`, respectively, but
 can be manually modified using the **--ipv4** and **--ipv6** options.
 
