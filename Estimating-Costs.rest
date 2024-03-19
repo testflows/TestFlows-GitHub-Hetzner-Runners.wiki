@@ -119,32 +119,52 @@ For example,
     .. code-block:: yaml
 
         - name: vzakaznikov is testing out GitHub Actions 🚀
-          id: 8315964014
+          id: 8345322092
           attempt: 1
           jobs:
             - name: Explore-GitHub-Actions
-              id: 22754907649
+              id: 22839957391
               status: completed
-              started_at: 2024-03-17 14:03:19
-              completed_at: 2024-03-17 14:03:30
-              duration: 0:00:11
-              url: https://api.github.com/repos/testflows/TestFlows-GitHub-Hetzner-Runners/actions/jobs/22754907649
-              run_id: 8315964014
-              run_url: https://api.github.com/repos/testflows/TestFlows-GitHub-Hetzner-Runners/actions/runs/8315964014
-              runner_id: 1039
-              runner_name: github-hetzner-runner-8315964014-22754907649-cx11-hel1
+              started_at: 2024-03-19 15:04:00
+              completed_at: 2024-03-19 15:04:23
+              duration: 00:00:23
+              url: https://api.github.com/repos/testflows/TestFlows-GitHub-Hetzner-Runners/actions/jobs/22839957391
+              run_id: 8345322092
+              run_url: https://api.github.com/repos/testflows/TestFlows-GitHub-Hetzner-Runners/actions/runs/8345322092
+              runner_id: 1047
+              runner_name: github-hetzner-runner-8333499151-22805094091-cx11-hel1
               runner_group_id: 1
               runner_group_name: Default
               workflow_name: vzakaznikov is testing out GitHub Actions 🚀
               estimate:
+                servers:
+                - type: cx11
+                  location: hel1
+                  price: 0.006000
+                  duration: 00:00:23
+                  worst: 0.006000
+                  best: 0.000038
                 worst: 0.006000
-                best: 0.000018
-          total_jobs: 1
-          total_duration: 0:00:11
-          unknown_jobs: 0
-          unknown_duration: 0:00:00
-          worst_estimate: 0.006000
-          best_estimate: 0.000018
+                best: 0.000038
+          total:
+            jobs: 1
+            duration: 00:00:23
+          known:
+            jobs: 1
+            duration: 00:00:23
+          unknown:
+            jobs: 0
+            duration: 00:00:00
+          estimate:
+            servers:
+            - type: cx11
+              location: hel1
+              price: 0.006000
+              duration: 00:00:23
+              worst: 0.006000
+              best: 0.000038
+            worst: 0.006000
+            best: 0.000038
     
 ===============
 Command Options
