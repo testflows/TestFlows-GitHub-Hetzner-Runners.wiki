@@ -26,6 +26,80 @@ in the runner name.
     github-hetzner-runner-8315964014-22754907649-cx11-hel1
     ```
 
+================================
+Estimating costs for a given job
+================================
+
+You can estimate costs for a given job using the **estimate job** command and passing it the *id* of the job.
+
+For example,
+
+.. code-block:: bash
+
+    github-hetzner-runners estimate job 22754907649
+
+================================
+Estimating costs for a given run
+================================
+
+You can estimate costs for a given run using the **estimate run** command and passing it the **id** of the run.
+
+For example,
+
+.. code-block:: bash
+
+    github-hetzner-runners estimate run 8315964014
+
+
+Optionally, if you want to get an estimate for a specific *attempt*, you can specify the attempt
+number using the **--attempt** option.
+
+For example,
+
+.. code-block:: bash
+
+    github-hetzner-runners estimate run 8315964014 --attempt 1
+
+
+===================================
+Estimating costs for different runs
+===================================
+
+You can estimate costs for different runs using the **estimate runs** command.
+
+You can specify the following options to select specific runs:
+
+:Options:
+
+    * **--actor name**
+      actor name
+
+    * **--branch name**
+      branch name
+  
+    * **--event name**
+      event name
+
+    * **--status {queued,in_progress,completed,success,failure,neutral,cancelled,skipped,timed_out,action_required}**
+      status value
+
+    * **--exclude-pull-requests**
+      exclude pull requests
+
+    * **--head-sha value**
+      head SHA value
+
+The command will show estimates for one run at a time, and you will have to press `Ctrl-D` to continue to the next run.
+
+For example,
+
+```bash
+$ github-hetzner-runners estimate runs
+10:40:00 🍀 Logging in to Hetzner Cloud
+...
+✋ Press any key to continue (Ctrl-D to abort)...
+```
+
 ===========
 Limitations
 ===========
@@ -219,77 +293,3 @@ The **estimate** command supports the following options:
 
         * **--head-sha value**
           head SHA value
-
-================================
-Estimating costs for a given job
-================================
-
-You can estimate costs for a given job using the **estimate job** command and passing it the *id* of the job.
-
-For example,
-
-.. code-block:: bash
-
-    github-hetzner-runners estimate job 22754907649
-
-================================
-Estimating costs for a given run
-================================
-
-You can estimate costs for a given run using the **estimate run** command and passing it the **id** of the run.
-
-For example,
-
-.. code-block:: bash
-
-    github-hetzner-runners estimate run 8315964014
-
-
-Optionally, if you want to get an estimate for a specific *attempt*, you can specify the attempt
-number using the **--attempt** option.
-
-For example,
-
-.. code-block:: bash
-
-    github-hetzner-runners estimate run 8315964014 --attempt 1
-
-
-===================================
-Estimating costs for different runs
-===================================
-
-You can estimate costs for different runs using the **estimate runs** command.
-
-You can specify the following options to select specific runs:
-
-:Options:
-
-    * **--actor name**
-      actor name
-
-    * **--branch name**
-      branch name
-  
-    * **--event name**
-      event name
-
-    * **--status {queued,in_progress,completed,success,failure,neutral,cancelled,skipped,timed_out,action_required}**
-      status value
-
-    * **--exclude-pull-requests**
-      exclude pull requests
-
-    * **--head-sha value**
-      head SHA value
-
-The command will show estimates for one run at a time, and you will have to press `Ctrl-D` to continue to the next run.
-
-For example,
-
-```bash
-$ github-hetzner-runners estimate runs
-10:40:00 🍀 Logging in to Hetzner Cloud
-...
-✋ Press any key to continue (Ctrl-D to abort)...
-```
