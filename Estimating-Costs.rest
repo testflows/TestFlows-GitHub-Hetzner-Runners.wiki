@@ -30,7 +30,7 @@ in the runner name.
 Estimating costs for a given job
 ================================
 
-You can estimate costs for a given job using the **estimate job** command and passing it the *id* of the job.
+You can estimate costs for a given job using the **estimate job** command and passing it the **id** of the job.
 
 For example,
 
@@ -51,7 +51,7 @@ For example,
     github-hetzner-runners estimate run 8315964014
 
 
-Optionally, if you want to get an estimate for a specific *attempt*, you can specify the attempt
+Optionally, if you want to get an estimate for a specific **attempt**, you can specify the attempt
 number using the **--attempt** option.
 
 For example,
