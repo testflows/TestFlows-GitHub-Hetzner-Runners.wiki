@@ -16,22 +16,28 @@ job-name:
   runs-on: [self-hosted, image-x86-snapshot-<snapshot_name>]
 ```
 
-❗ **Warning:**  
-    Snapshot creation happens asynchronously, meaning the snapshot image won’t be immediately available after the **create** command completes. You can monitor the snapshot’s creation status via the Hetzner Cloud web console.
+:❗Warning:
+    Snapshot creation happens asynchronously, meaning the snapshot image won’t be immediately available after the **create**
+    command completes. You can monitor the snapshot’s creation status via the Hetzner Cloud web console.
 
 Using custom snapshots as images for runner servers is particularly useful in high-availability production CI/CD pipelines, where reducing the reliance on dynamic software installation is critical. Such installations can introduce instability and occasionally fail for various reasons.
 
-### Creating a Custom Snapshot Image
+================================
+Creating a Custom Snapshot Image
+================================
 
 To create a custom snapshot image, you must specify both the **--name** and **--setup-script** options:
 
 - The **--name** option sets the snapshot's name.
 - The **--setup-script** specifies the shell script that will run on the server created from the base image, customizing it by installing and configuring necessary software, ensuring no further setup is needed when new runners are created.
 
-✋ **Note:**  
-In Hetzner Cloud, snapshots cannot be assigned a name directly. Instead, the **--name** option sets the image's **description** attribute.
+:✋Note:
+    In Hetzner Cloud, snapshots cannot be assigned a name directly. Instead, the **--name** option sets
+    the image's **description** attribute.
 
-### Example Command
+===============
+Example Command
+===============
 
 ```bash
 github-hetzner-runners images create --name my-custom-image --setup-script ./my-custom-setup.sh
@@ -44,7 +50,9 @@ job-name:
   runs-on: [self-hosted, image-x86-snapshot-my-custom-image]
 ```
 
-### Available Options for the **create** Command
+============================================
+Available Options for the **create** Command
+============================================
 
 - **-n, --name**  
   The name of the snapshot (required).
