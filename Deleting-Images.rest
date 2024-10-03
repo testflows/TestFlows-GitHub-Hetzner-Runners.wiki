@@ -28,4 +28,4 @@ See `Listing Images <Listing-Images>`_.
 Available options for the **delete** command
 ============================================
 
-* **--id id** image id
+* **--id id** image id (required)
