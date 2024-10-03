@@ -1,67 +1,42 @@
---------------
+
+----------------------
 Listing Images
---------------
+----------------------
 
-:✅ Available:
-    >= 1.7.241002
+:✅ Available: >= 1.7.241002
 
-You can list currently available images that can be used for the runner servers
-using the **images list** command.
-
-One of the most common use cases is to list currently available custom image
-snapshots.
+You can list currently available images for the runner servers using the **images list** command.
+A common use case is listing custom image snapshots.
 
 ===========================
 Listing available snapshots
 ===========================
 
-.. code-block:: bash
+```
+github-hetzner-runners images list --type snapshot
+```
 
-   github-hetzner-runners images list --type snapshot
+==============================================
+Listing available system or application images
+==============================================
 
-=============================================
-Listing availabe system or application images
-=============================================
+You can also list system or application images as follows:
 
-You can also list currently available system or application images.
+```
+github-hetzner-runners images list --type system
+github-hetzner-runners images list --type app
+```
 
-For example,
+======================================
+Available options for the list command
+======================================
 
-.. code-block:: bash
-
-   github-hetzner-runners images list --type system
-
-.. code-block:: bash
-
-   github-hetzner-runners images list --type app
-
-==========================================
-Available options for the **list** command
-==========================================
-
-The **images list** command accepts the following options:
-
-*  **--name name**
-    can be used to filter images by their name (optional)
-
-* **--label selector**
-    can be used to filter servers by labels (optional)
-
-* **--bound-to id**
-    server id linked to the image. Only available for images of type backup (optional)
-
-* **--type type**
-    choices: 'system', 'snapshot', 'backup', 'app' (optional)
-
-* **--arch architecture**
-    choices: 'x86' or 'arm' (optional)
-
-* **--status status**
-    can be used to filter images by their status (optional)
-
-* **--sort sort**
-    sort by 'id', 'name', 'created',
-    you can add one of ':asc', ':desc' to modify sort order, ':asc' is default (optional)
-
-* **--include-deprecated**
-    include deprecated images in the response, default: *False*
+- **--name name**: Filter images by name (optional).
+- **--label selector**: Filter servers by labels (optional).
+- **--bound-to id**: Filter by server ID (for backup images, optional).
+- **--type type**: Choices: 'system', 'snapshot', 'backup', 'app' (optional).
+- **--arch architecture**: Choices: 'x86', 'arm' (optional).
+- **--status status**: Filter by image status (optional).
+- **--sort sort**: Sort by 'id', 'name', 'created' (optional).
+  - Add `:asc` or `:desc` to modify sort order, default is ':asc'.
+- **--include-deprecated**: Include deprecated images, default: False.
