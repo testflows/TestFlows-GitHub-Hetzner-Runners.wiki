@@ -31,12 +31,12 @@ github-hetzner-runners images list --type app
 Available options for the list command
 ======================================
 
-- **--name name**: Filter images by name (optional).
-- **--label selector**: Filter images by labels (optional).
-- **--bound-to id**: Filter by server ID (for backup images, optional).
-- **--type type**: Choices: 'system', 'snapshot', 'backup', 'app' (optional).
-- **--arch architecture**: Choices: 'x86', 'arm' (optional).
-- **--status status**: Filter by image status (optional).
-- **--sort sort**: Sort by 'id', 'name', 'created' (optional).
+- **--name name**: Filter images by name.
+- **--label selector**: Filter images by labels.
+- **--bound-to id**: Filter by server the image is bound to.
+- **--type type**: Choices: 'system', 'snapshot', 'backup', 'app'.
+- **--arch architecture**: Choices: 'x86', 'arm'.
+- **--status status**: Filter by image status.
+- **--sort sort**: Sort by 'id', 'name', 'created'.
   - Add `:asc` or `:desc` to modify sort order, default is ':asc'.
 - **--include-deprecated**: Include deprecated images, default: False.
