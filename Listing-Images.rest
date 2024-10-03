@@ -33,27 +33,27 @@ For example,
 
 The **images list** command accepts the following options:
 
-    *  **--name name**
-        can be used to filter images by their name (optional)
-    
-    * **--label selector**
-        can be used to filter servers by labels (optional)
+*  **--name name**
+    can be used to filter images by their name (optional)
 
-    * **--bound-to id**
-        server id linked to the image. Only available for images of type backup (optional)
-    
-    * **--type type**
-        choices: 'system', 'snapshot', 'backup', 'app' (optional)
-    
-    * **--arch architecture**
-        choices: 'x86' or 'arm' (optional)
-    
-    * **--status status**
-        can be used to filter images by their status (optional)
-    
-    * **--sort sort**
-        sort by 'id', 'name', 'created',
-        you can add one of ':asc', ':desc' to modify sort order, ':asc' is default (optional)
+* **--label selector**
+    can be used to filter servers by labels (optional)
 
-    * **--include-deprecated**
-        include deprecated images in the response, default: *False*
+* **--bound-to id**
+    server id linked to the image. Only available for images of type backup (optional)
+
+* **--type type**
+    choices: 'system', 'snapshot', 'backup', 'app' (optional)
+
+* **--arch architecture**
+    choices: 'x86' or 'arm' (optional)
+
+* **--status status**
+    can be used to filter images by their status (optional)
+
+* **--sort sort**
+    sort by 'id', 'name', 'created',
+    you can add one of ':asc', ':desc' to modify sort order, ':asc' is default (optional)
+
+* **--include-deprecated**
+    include deprecated images in the response, default: *False*
