@@ -11,6 +11,7 @@ You can delete custom snapshot images using the **images delete** command.
    Only images of type snapshot and backup can be deleted.
 
 The most common use cases is to delete a custom image snapshot created using the **images create** command.
+See `Creating Custom Images <Creating-Custom-Images>`_.
 
 For example,
 
@@ -19,3 +20,4 @@ For example,
    github-hetzner-runners images delete --id 25560292
 
 The images are deleted by *id*. You can use the **images list** command to find an id for the specific image.
+See `Listing Images <Listing-Images>`_.
