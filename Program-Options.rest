@@ -297,3 +297,65 @@ The following options are supported:
 
       * **stop**
         stop service
+    
+    * **images** (✅ New in >= 1.7.241002)
+      images commands
+
+      * **list**
+        list images
+
+        *  **--name name**
+           can be used to filter images by their name (optional)
+        
+        * **--label selector**
+          can be used to filter servers by labels (optional)
+
+        * **--bound-to id**
+          server id linked to the image. Only available for images of type backup (optional)
+        
+        * **--type type**
+          choices: 'system', 'snapshot', 'backup', 'app' (optional)
+        
+        * **--arch architecture**
+          choices: 'x86' or 'arm' (optional)
+        
+        * **--status status**
+          can be used to filter images by their status (optional)
+        
+        * **--sort sort**
+          sort by 'id', 'name', 'created',
+          you can add one of ':asc', ':desc' to modify sort order, ':asc' is default (optional)
+  
+        * **--include-deprecated**
+          include deprecated images in the response, default: *False*
+
+      * **delete**
+        delete image
+
+        * **--id id**
+          image id
+
+      * **create**
+        create snapshot
+
+        * **-n name, --name name**
+          snapshot name (required)
+        
+        * **--setup-script path**
+          path to custom setup script that will be executed on the server
+          to customize the default image (required)
+        
+        * **-l name, --location name**
+          server location
+        
+        * **-t name, --type name**
+          server type, default: *cpx11*
+        
+        * **-i architecture:type:name_or_description, --image architecture:type:name_or_description**
+          base server image type and name or description,
+          where the architecture is either: 'x86' or 'arm', 
+          the type is either: 'system','snapshot','backup','app', 
+          followed by the name, default: *x86:system:ubuntu-22.04*
+        
+        * **--server-name name**
+          server name, default: snapshot-server
