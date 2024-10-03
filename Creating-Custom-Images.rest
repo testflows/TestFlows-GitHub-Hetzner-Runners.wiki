@@ -7,7 +7,7 @@ Creating Custom Images
 
 You can create custom runner server images using the **images create** command.
 The **create** command will create a **snapshot** of the server disk and once created can be used to bring up
-a new server without any further dynamic configuration.
+a new server without any further dynamic runner server configuration.
 
 Once created you can use the custom snapshot by specifying it using the **image-** runner label.
 
@@ -16,9 +16,9 @@ For example,
 .. code-block:: yaml
 
    job-name:
-       runs-on: [self-hosted, image-x86-snapshot-<snapshots_name_which_is_the_description_of_the_image>]
+       runs-on: [self-hosted, image-x86-snapshot-<snapshot_name_which_is_the_description_of_the_image>]
 
-:Note:
+:❗Warning:
    The snapshot image is created asynchronously. This means that the snapshot image is not immediately available
    after the **create** command completes. You can check the snapshot creation status using Hetzner Cloud web console.
 
@@ -32,7 +32,7 @@ specifies the shell script that will be executed on the server created using the
 and which will customize the base image by installing and configuring the software so
 that no further configuration or software installation is needed when new runners are created.
 
-:Note:
+:✋ Note:
    In Hetzner Cloud, the snapshot images can't be assigned a name, and therefore the **--name** option
    will actually set the **description** attribute of the image.
 
