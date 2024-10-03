@@ -27,7 +27,7 @@ job-name:
 Using custom snapshots as images for runner servers is particularly useful in high-availability production CI/CD pipelines, where reducing the reliance on dynamic software installation is critical. Such installations can introduce instability and occasionally fail for various reasons.
 
 ================================
-Creating a Custom Snapshot Image
+Creating a custom snapshot image
 ================================
 
 To create a custom snapshot image, you must specify both the **--name** and **--setup-script** options:
@@ -36,7 +36,7 @@ To create a custom snapshot image, you must specify both the **--name** and **--
 - The **--setup-script** specifies the shell script that will run on the server created from the base image, customizing it by installing and configuring necessary software, ensuring no further setup is needed when new runners are created.
 
 ===============
-Example Command
+Example command
 ===============
 
 ```bash
@@ -51,7 +51,7 @@ job-name:
 ```
 
 ============================================
-Available Options for the **create** Command
+Available options for the **create** Command
 ============================================
 
 - **-n, --name**  
