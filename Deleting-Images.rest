@@ -7,13 +7,15 @@ Deleting Images
 
 You can delete custom snapshot images using the **images delete** command.
 
-:Note:
+:❗ Warning:
    Only images of type snapshot and backup can be deleted.
 
 The most common use cases is to delete a custom image snapshot created using the **images create** command.
 See `Creating Custom Images <Creating-Custom-Images>`_.
 
-For example,
+===============
+Example command
+===============
 
 .. code-block:: bash
 
