@@ -8,3 +8,47 @@ Creating Custom Images
 You can create custom runner server images using the **images create** command.
 The **create** command will create a **snapshot** of the server disk and once created can be used to bring up
 a new server without any further dynamic configuration.
+
+Using custom snapshots as images for runner servers is needed for high availability production CI/CD pipelines
+where there is a need to reduce the dependency on dynamic software installation which could be a source
+of instability and sometimes fail due to various reasons.
+
+In order to create a custom snapshot image you must specify **--name** and **--setup-script** options.
+Where the **--name** will specify the name of the snapshot to be created and the **--setup-script**
+specifies the shell script that will be executed on the server created using the base image
+and which will customize the base image by installing and configuring the software so
+that no further configuration or software installation is needed when new runners are created.
+
+:Note:
+   In Hetzner Cloud, the snapshot images can't be assigned a name, and therefore the **--name** option
+   will actually set the **description** attribute of the image.
+
+For example,
+
+
+ 
+
+The **create** command has the following options.
+
+* **-n name, --name name**
+          snapshot name (required)
+        
+* **--setup-script path**
+  path to custom setup script that will be executed on the server
+  to customize the default image (required)
+        
+* **-l name, --location name**
+  server location
+        
+* **-t name, --type name**
+  server type, default: *cpx11*
+        
+* **-i architecture:type:name_or_description, --image architecture:type:name_or_description**
+  base server image type and name or description,
+  where the architecture is either: 'x86' or 'arm', 
+  the type is either: 'system','snapshot','backup','app', 
+  followed by the name, default: *x86:system:ubuntu-22.04*
+        
+* **--server-name name**
+  server name, default: snapshot-server
+ 
