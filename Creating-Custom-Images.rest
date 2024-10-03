@@ -26,6 +26,20 @@ job-name:
 
 Using custom snapshots as images for runner servers is particularly useful in high-availability production CI/CD pipelines, where reducing the reliance on dynamic software installation is critical. Such installations can introduce instability and occasionally fail for various reasons.
 
+================
+Common use cases
+================
+
+* **Reduced deployment times:** Pre-configure environments to eliminate the need for installing software during job runs.
+* **Consistency across runners:** Ensure that runners are deployed with identical configurations, reducing variance.
+* **Handling external dependencies:** Pre-install key packages or libraries to avoid network or repository downtime affecting CI/CD jobs.
+
+:❗ Warning:
+    Creating and reimaging runner servers using snapshots takes significantly longer compared
+    to servers that use default system or application images. Therefore, the benefit of the reduced
+    deployment time depends on whether the time saved during server configuration outweighs the
+    additional time needed to create a new server from the snapshot.
+
 ================================
 Creating a custom snapshot image
 ================================
