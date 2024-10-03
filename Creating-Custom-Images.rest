@@ -5,72 +5,64 @@ Creating Custom Images
 :✅ Available:
     >= 1.7.241002
 
-You can create custom runner server images using the **images create** command.
-The **create** command will create a **snapshot** of the server disk and once created can be used to bring up
-a new server without any further dynamic runner server configuration.
+You can create custom runner server images using the **images create** command. This command generates a **snapshot** of the server disk, which can later be used to launch a new server without requiring further dynamic runner server configuration.
 
-Once created you can use the custom snapshot by specifying it using the **image-** runner label.
+Once the snapshot is created, you can use it by specifying the snapshot through the **image-** runner label.
 
 For example,
 
-.. code-block:: yaml
+```yaml
+job-name:
+  runs-on: [self-hosted, image-x86-snapshot-<snapshot_name>]
+```
 
-   job-name:
-       runs-on: [self-hosted, image-x86-snapshot-<snapshot_name_which_is_the_description_of_the_image>]
+❗ **Warning:**  
+    Snapshot creation happens asynchronously, meaning the snapshot image won’t be immediately available after the **create** command completes. You can monitor the snapshot’s creation status via the Hetzner Cloud web console.
 
-:❗Warning:
-   The snapshot image is created asynchronously. This means that the snapshot image is not immediately available
-   after the **create** command completes. You can check the snapshot creation status using Hetzner Cloud web console.
+Using custom snapshots as images for runner servers is particularly useful in high-availability production CI/CD pipelines, where reducing the reliance on dynamic software installation is critical. Such installations can introduce instability and occasionally fail for various reasons.
 
-Using custom snapshots as images for runner servers is needed for high availability production CI/CD pipelines
-where there is a need to reduce the dependency on dynamic software installation which could be a source
-of instability and sometimes fail due to various reasons.
+### Creating a Custom Snapshot Image
 
-In order to create a custom snapshot image you must specify **--name** and **--setup-script** options.
-Where the **--name** will specify the name of the snapshot to be created and the **--setup-script**
-specifies the shell script that will be executed on the server created using the base image
-and which will customize the base image by installing and configuring the software so
-that no further configuration or software installation is needed when new runners are created.
+To create a custom snapshot image, you must specify both the **--name** and **--setup-script** options:
 
-:✋ Note:
-   In Hetzner Cloud, the snapshot images can't be assigned a name, and therefore the **--name** option
-   will actually set the **description** attribute of the image.
+- The **--name** option sets the snapshot's name.
+- The **--setup-script** specifies the shell script that will run on the server created from the base image, customizing it by installing and configuring necessary software, ensuring no further setup is needed when new runners are created.
 
-For example,
+✋ **Note:**  
+In Hetzner Cloud, snapshots cannot be assigned a name directly. Instead, the **--name** option sets the image's **description** attribute.
 
-.. code-block:: bash
+### Example Command
 
-   github-hetzner-runners images create --name my-custom-image --setup-script ./my-custom-setup.sh
- 
-Check Hetzner Cloud web console to check snapshot creation status. After the snapshot is created, you can use it as follows:
+```bash
+github-hetzner-runners images create --name my-custom-image --setup-script ./my-custom-setup.sh
+```
 
-.. code-block:: yaml
+After the snapshot is created, you can check its status via the Hetzner Cloud web console. Once complete, you can use the snapshot as follows:
 
-   job-name:
-       runs-on: [self-hosted, image-x86-snapshot-my-custom-image]
+```yaml
+job-name:
+  runs-on: [self-hosted, image-x86-snapshot-my-custom-image]
+```
 
+### Available Options for the **create** Command
 
-The **create** command has the following options.
+- **-n, --name**  
+  The name of the snapshot (required).
 
-* **-n name, --name name**
-          snapshot name (required)
-        
-* **--setup-script path**
-  path to custom setup script that will be executed on the server
-  to customize the default image (required)
-        
-* **-l name, --location name**
-  server location
-        
-* **-t name, --type name**
-  server type, default: *cpx11*
-        
-* **-i architecture:type:name_or_description, --image architecture:type:name_or_description**
-  base server image type and name or description,
-  where the architecture is either: 'x86' or 'arm', 
-  the type is either: 'system','snapshot','backup','app', 
-  followed by the name, default: *x86:system:ubuntu-22.04*
-        
-* **--server-name name**
-  server name, default: snapshot-server
- 
+- **--setup-script**  
+  Path to the custom setup script to be executed on the server, which customizes the default image (required).
+
+- **-l, --location**  
+  Specifies the server's location.
+
+- **-t, --type**  
+  The server type, default: *cpx11*.
+
+- **-i, --image**  
+  Specifies the base server image's architecture, type, and name or description.  
+  The architecture can be either `'x86'` or `'arm'`.  
+  The type can be one of `'system'`, `'snapshot'`, `'backup'`, or `'app'`.  
+  Default: *x86:system:ubuntu-22.04*.
+
+- **--server-name**  
+  The server name, default: *snapshot-server*.
