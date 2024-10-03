@@ -11,12 +11,17 @@ using the **images list** command.
 One of the most common use cases is to list currently available custom image
 snapshots.
 
-For example,
+===========================
+Listing available snapshots
+===========================
 
 .. code-block:: bash
 
    github-hetzner-runners images list --type snapshot
 
+=============================================
+Listing availabe system or application images
+=============================================
 
 You can also list currently available system or application images.
 
@@ -30,6 +35,9 @@ For example,
 
    github-hetzner-runners images list --type app
 
+==========================================
+Available options for the **list** command
+==========================================
 
 The **images list** command accepts the following options:
 
