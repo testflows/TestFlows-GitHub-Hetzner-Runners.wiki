@@ -21,3 +21,9 @@ For example,
 
 The images are deleted by *id*. You can use the **images list** command to find an id for the specific image.
 See `Listing Images <Listing-Images>`_.
+
+============================================
+Available options for the **delete** command
+============================================
+
+* **--id id** image id
