@@ -305,26 +305,26 @@ The following options are supported:
         list images
 
         *  **--name name**
-           can be used to filter images by their name (optional)
+           can be used to filter images by their name
         
         * **--label selector**
-          can be used to filter servers by labels (optional)
+          can be used to filter servers by labels
 
         * **--bound-to id**
-          server id linked to the image. Only available for images of type backup (optional)
+          server id linked to the image. Only available for images of type backup
         
         * **--type type**
-          choices: 'system', 'snapshot', 'backup', 'app' (optional)
+          choices: 'system', 'snapshot', 'backup', 'app'
         
         * **--arch architecture**
-          choices: 'x86' or 'arm' (optional)
+          choices: 'x86' or 'arm'
         
         * **--status status**
-          can be used to filter images by their status (optional)
+          can be used to filter images by their status
         
         * **--sort sort**
           sort by 'id', 'name', 'created',
-          you can add one of ':asc', ':desc' to modify sort order, ':asc' is default (optional)
+          you can add one of ':asc', ':desc' to modify sort order, ':asc' is default
   
         * **--include-deprecated**
           include deprecated images in the response, default: *False*
