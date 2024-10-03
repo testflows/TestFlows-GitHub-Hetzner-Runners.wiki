@@ -71,7 +71,7 @@ Deleting and listing available snapshots
 See `Deleting Images <Deleting-Images>`_ and `Listing Images <Listing-Images>`_ on how to delete and list available snapshots.
 
 ============================================
-Available options for the **create** Command
+Available options for the **create** command
 ============================================
 
 - **-n, --name**  
