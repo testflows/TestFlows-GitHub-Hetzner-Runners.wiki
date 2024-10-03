@@ -31,4 +31,5 @@
 * `Meta Labels <Meta-Labels>`_
 * `Estimating Costs <Estimating-Costs>`_
 * `Listing Images <Listing-Images>`_
+* `Deleting Images <Deleting-Images>`_
 * `Program Options <Program-Options>`_
