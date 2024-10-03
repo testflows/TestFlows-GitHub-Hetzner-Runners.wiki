@@ -21,6 +21,12 @@ Common use cases
     deployment time* depends on whether the time saved during server configuration outweighs the
     additional time needed to create a new server from the snapshot.
 
+Using custom snapshots as images for runner servers is particularly useful in high-availability production CI/CD pipelines, where reducing the reliance on dynamic software installation is critical. Such installations can introduce instability and occasionally fail for various reasons.
+
+======================
+Using custom snapshots
+======================
+
 Once the snapshot is created, you can use it by specifying the snapshot through the **image-** runner label.
 
 For example,
@@ -30,6 +36,8 @@ job-name:
   runs-on: [self-hosted, image-x86-snapshot-<snapshot_name>]
 ```
 
+See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
+
 :❗Warning:
     Snapshot creation happens asynchronously, meaning the snapshot image won’t be immediately available after the **create**
     command completes. You can monitor the snapshot’s creation status via the Hetzner Cloud web console.
@@ -37,8 +45,6 @@ job-name:
 :✋Note:
     In Hetzner Cloud, snapshots cannot be assigned a name directly. Instead, the **--name** option sets
     the image's **description** attribute.
-
-Using custom snapshots as images for runner servers is particularly useful in high-availability production CI/CD pipelines, where reducing the reliance on dynamic software installation is critical. Such installations can introduce instability and occasionally fail for various reasons.
 
 ================================
 Creating a custom snapshot image
