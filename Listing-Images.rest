@@ -1,4 +1,9 @@
-✅ New in >= *1.7.241002*
+--------------
+Listing Images
+--------------
+
+:✅ Available:
+    >= 1.7.241002
 
 You can list currently available images that can be used for the runner servers
 using the **images list** command.
