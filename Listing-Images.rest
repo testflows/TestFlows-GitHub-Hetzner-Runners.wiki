@@ -32,7 +32,7 @@ Available options for the list command
 ======================================
 
 - **--name name**: Filter images by name (optional).
-- **--label selector**: Filter servers by labels (optional).
+- **--label selector**: Filter images by labels (optional).
 - **--bound-to id**: Filter by server ID (for backup images, optional).
 - **--type type**: Choices: 'system', 'snapshot', 'backup', 'app' (optional).
 - **--arch architecture**: Choices: 'x86', 'arm' (optional).
