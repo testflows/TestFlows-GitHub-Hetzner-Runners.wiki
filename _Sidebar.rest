@@ -32,4 +32,5 @@
 * `Estimating Costs <Estimating-Costs>`_
 * `Listing Images <Listing-Images>`_
 * `Deleting Images <Deleting-Images>`_
+* `Creating Custom Images <Creating-Custom-Images>`_
 * `Program Options <Program-Options>`_
