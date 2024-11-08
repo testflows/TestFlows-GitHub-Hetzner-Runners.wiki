@@ -10,4 +10,4 @@ For example,
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cx11, in-ash]
+      runs-on: [self-hosted, type-cx22, in-fsn1]

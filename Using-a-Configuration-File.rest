@@ -28,12 +28,12 @@ where,
          github_token: ${GITHUB_TOKEN}
          github_repository: ${GITHUB_REPOSITORY}
          hetzner_token: ${HETZNER_TOKEN}
-         default_server_type: cx11
+         default_server_type: cx22
          cloud:
             server_name: "my-github-hetzner-runners-service"
          standby_runners:
             - labels:
-               - type-cx21
+               - type-cx22
               count: 2
               replenish_immediately: true
 

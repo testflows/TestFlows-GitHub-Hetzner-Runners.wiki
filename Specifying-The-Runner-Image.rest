@@ -17,7 +17,7 @@ For example,
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx11, in-ash, image-x86-system-ubuntu-20.04]
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-system-ubuntu-20.04]
 
 
 :docker-ce app:
@@ -25,7 +25,7 @@ For example,
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx11, in-ash, image-x86-app-docker-ce]
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-app-docker-ce]
 
 :snapshot:
    For snapshots, specify **description** as the name. Snapshot descriptions
@@ -34,4 +34,4 @@ For example,
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx11, in-ash, image-x86-snapshot-snapshot_description]
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-snapshot-snapshot_description]

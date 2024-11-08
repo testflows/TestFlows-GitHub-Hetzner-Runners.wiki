@@ -76,7 +76,7 @@ You can customize deployment server location, type, and image using the *--locat
 
 .. code-block:: bash
 
-   github-hetzner-runners cloud deploy --location nbg1 --type cx11 --image x86:system:ubuntu-22.04
+   github-hetzner-runners cloud deploy --location nbg1 --type cx22 --image x86:system:ubuntu-22.04
 
 The cloud instance that runs the **github-hetzner-runners** service can either be x64 or ARM64 instance. By default, **cpx11**
 AMD, 2 vCPU, 2GB RAM, shared-cpu x64 instance type is used.

@@ -32,7 +32,7 @@ The following options are supported:
   public SSH key file, default: *~/.ssh/id_rsa.pub*
 
 * **--default-type name**
-  default runner server type name, default: *cx11*
+  default runner server type name, default: *cx22*
 
 * **--default-location name**
   default runner server location name, default: *not specified*
