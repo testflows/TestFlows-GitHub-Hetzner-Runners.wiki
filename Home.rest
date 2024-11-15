@@ -87,7 +87,6 @@ Prerequisites
 Table of Contents
 =================
 
-* `Home <Home>`_
 * `Installation <Installation>`_
 * `Quick Start <Quick-Start>`_
 * `Getting Started Tutorial <Getting-Started-Tutorial>`_
