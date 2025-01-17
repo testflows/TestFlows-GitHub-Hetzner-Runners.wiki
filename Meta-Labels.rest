@@ -21,8 +21,8 @@ More than one meta label can be defined.
 Interaction with **--label-prefix** and **--with-label** options
 ================================================================
 
-- The **--label-prefix** option is checked after the meta label has been expanded.
-- The **--with-label** option is checked before the meta label is expanded.
+- The **--label-prefix** option is checked after the meta labels have been expanded.
+- The **--with-label** option is checked before the meta labels are expanded.
 
 ========
 Examples
