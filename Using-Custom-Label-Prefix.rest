@@ -8,6 +8,9 @@ The **github-hetzner-runners** supports the following custom job labels:
 
 However, you can specify a custom prefix for these labels using the **--label-prefix** option.
 
+:✋ Note:
+   The **--label-prefix** option is checked after the meta labels have been expanded.
+
 For example, let's add the `my-` prefix to all the labels.
 
 .. code-block:: bash
