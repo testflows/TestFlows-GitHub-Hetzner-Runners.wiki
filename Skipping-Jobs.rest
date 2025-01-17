@@ -5,6 +5,10 @@ using the **--with-label** option.
 :✋ Note:
    By default, the **--with-label** is set to **self-hosted** to match only the jobs that contain the *self-hosted* label.
 
+
+:✋ Note:
+   The **--with-label** option is checked before the meta labels are expanded.
+
 More than one label can be specified. If multiple labels are specified, then the job must contain **all** of the labels.
 
 For example,
