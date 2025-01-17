@@ -17,6 +17,13 @@ More than one meta label can be defined.
 :✋ Note:
    The meta label is not replaced but expanded to include itself and any labels that are defined for it.
 
+================================================================
+Interaction with **--label-prefix** and **--with-label** options
+================================================================
+
+- The **--label-prefix** option is checked after the meta label has been expanded.
+- The **--with-label** option is checked before the meta label is expanded.
+
 ========
 Examples
 ========
