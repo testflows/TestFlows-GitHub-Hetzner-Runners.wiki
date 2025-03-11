@@ -8,13 +8,17 @@ Where **{name}** is *ipv4* or *ipv6*.
 * *net-ipv4, net-ipv6*: Enable both IPv4 and IPv6 on the runner.
 * If no network labels are specified, both IPv4 and IPv6 will be enabled.
 
-Not all services support IPv6, the *ipv6.sh* setup script will configure the runner to use
-the public `NAT64 service <https://nat64.net/>`_ to enable connecting to IPv4 only services like *https://github.com*.
-The script will also set up Fail2Ban.
+:❗Warning:
+  Not all services support IPv6—for example, GitHub does not support IPv6. To enable access to IPv4-only services like *https://github.com*,
+  you can use the setup script `ipv6.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/ipv6.sh>`_. This script configures the runner to use the public `NAT64 service <https://nat64.net/>`_, allowing seamless connectivity to IPv4-only endpoints.
 
-For example,
+  For example,
 
-.. code-block:: yaml
+  .. code-block:: yaml
 
-   job-name:
-      runs-on: [self-hosted, type-cx22, net-ipv6, setup-ipv6]
+     job-name:
+        runs-on: [self-hosted, type-cx22, net-ipv6, setup-ipv6]
+
+:❗Warning:
+   The public `NAT64 service <https://nat64.net/>`_ is intended only for lightweight network traffic. For production use,
+   you should configure and operate your own service.
