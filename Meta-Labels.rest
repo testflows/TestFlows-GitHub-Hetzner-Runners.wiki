@@ -7,6 +7,7 @@ expanded to include itself as well as any other supported labels, such as:
 
 * `type-{name}`. See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
 * `in-{name}`. See `Specifying The Runner Location <Specifying-The-Runner-Location>`_.
+* `net-{name}`. See `Specifying The Runner Network <Specifying-The-Runner-Network>`_.
 * `image-{architecture}-{type}-{name}`. See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
 * `setup-{name}`. See `Specifying The Custom Runner Server Setup Script <Specifying-The-Custom-Runner-Server-Setup-Script>`_.
 * `startup-{name}`. See `Specifying The Custom Runner Server Startup Script <Specifying The Custom Runner Server Startup Script>`_.
