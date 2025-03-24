@@ -11,9 +11,9 @@ The dashboard can be accessed using the following commands:
    the user's SSH key must be configured using either the `ssh-key <Specifying-SSH-Key>`_ or
    `additional-ssh-keys <Specifying-Additional-SSH-Keys>`_ options.
 
-=======
+-------
 Example
-=======
+-------
 
 Below is a live demonstration of the dashboard monitoring runners for the `altinity/clickhouse-regression <https://github.com/altinity/clickhouse-regression>`_ project.
 
@@ -22,13 +22,14 @@ Below is a live demonstration of the dashboard monitoring runners for the `altin
    :width: 790px
    :alt: Embedded Monitoring Dashboard
 
-========
+--------
 Features
-========
+--------
 
 The dashboard provides real-time monitoring of:
 
 * Gauges
+
   * Service heartbeat
   * Cost per hour (€/h)
   * Total servers
@@ -38,29 +39,36 @@ The dashboard provides real-time monitoring of:
   * Scale-up errors
 
 * System Information
+
   * Service configuration and settings
 
 * Cost Monitoring
+
   * Real-time cost per hour tracking
   * Historical cost trends
 
 * Server Management
+
   * Server status (running, off, initializing, ready, busy)
   * Server details and state visualization
 
 * Runner Monitoring
+
   * Runner status (online, offline, busy)
   * Runner details and state visualization
 
 * Job Tracking
+
   * Queued and running jobs
   * Job wait times, run times, and labels
   * Job status visualization
 
 * Error Monitoring
+
   * Scale-up errors in the last hour
   * Error details and visualization
 
 * Log Messages
+
   * Last 100 log messages
   * Download full log file
