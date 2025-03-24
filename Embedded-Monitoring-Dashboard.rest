@@ -1,8 +1,4 @@
------------------------------
-Embedded Monitoring Dashboard
------------------------------
-
-The service provides an embedded monitoring dashboard accessible through a web browser. The dashboard is automatically tunneled through SSH, ensuring secure access without exposing ports to the internet.
+An embedded monitoring dashboard is accessible through a web browser. The dashboard is automatically tunneled through SSH, ensuring secure access without exposing ports to the internet.
 
 The dashboard can be accessed using the following commands:
 
