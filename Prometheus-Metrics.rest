@@ -1,7 +1,7 @@
 :✅ Available:
     >= 1.8
 
-The service exposes a Prometheus metrics endpoint at port 9090 (default) that provides detailed information about the runners, servers, jobs, and service health.
+The service exposes a Prometheus metrics endpoint at `127.0.0.1` (localhost) port `9090` (default) that provides detailed information about the runners, servers, jobs, and service health.
 
 :❗Warning:
    This feature is still experimental and the metrics are subject to change in future releases.
@@ -14,8 +14,8 @@ Configuration
 
 The metrics endpoint can be configured using the following options:
 
-* ``--metrics-port``: Port for the Prometheus metrics server (default: 9090)
-* ``--metrics-host``: Host address to bind the Prometheus metrics server to (default: 127.0.0.1)
+* ``--metrics-port``: Port for the Prometheus metrics server (default: ``9090``)
+* ``--metrics-host``: Host address to bind the Prometheus metrics server to (default: ``127.0.0.1``)
 
 =======
 Example
