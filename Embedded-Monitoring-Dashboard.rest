@@ -1,3 +1,6 @@
+:✅ Available:
+    >= 1.8
+
 An embedded monitoring dashboard is accessible through a web browser. The dashboard is automatically tunneled through SSH, ensuring secure access without exposing ports to the internet.
 
 :❗Warning:

@@ -35,4 +35,5 @@
 * `Deleting Images <Deleting-Images>`_
 * `Creating Custom Images <Creating-Custom-Images>`_
 * `Embedded Monitoring Dashboard <Embedded-Monitoring-Dashboard>`_
+* `Prometheus Metrics <Prometheus-Metrics>`_
 * `Program Options <Program-Options>`_
