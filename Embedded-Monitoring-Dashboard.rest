@@ -2,7 +2,7 @@ An embedded monitoring dashboard is accessible through a web browser. The dashbo
 
 :❗Warning:
    The dashboard is using Flask's development server which is not meant to be exposed to the internet
-   and therefore by default the dashboard is only exposed on the 127.0.0.1 (localhost) interface.
+   and therefore by default the dashboard is only exposed on the ``127.0.0.1`` (localhost) interface on the default ``8090`` port.
 
 The dashboard can be accessed using the following commands:
 
