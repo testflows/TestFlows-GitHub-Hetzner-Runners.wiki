@@ -1,12 +1,16 @@
 An embedded monitoring dashboard is accessible through a web browser. The dashboard is automatically tunneled through SSH, ensuring secure access without exposing ports to the internet.
 
+:❗Warning:
+   The dashboard is using Flask's development server which is not meant to be exposed to the internet
+   and therefore by default the dashboard is only exposed on the 127.0.0.1 (localhost) interface.
+
 The dashboard can be accessed using the following commands:
 
 * `dashboard` - Opens the dashboard for the local service
 * `cloud dashboard` - Opens the dashboard for the cloud service
 * `cloud --host <IP> dashboard` - Opens the dashboard for a specific cloud service by IP address
 
-:❗Note:
+:✋ Note:
    When using `cloud --host <IP> dashboard`, the Hetzner API key is not required. However,
    the user's SSH key must be configured using either the `ssh-key <Specifying-SSH-Key>`_ or
    `additional-ssh-keys <Specifying-Additional-SSH-Keys>`_ options.
