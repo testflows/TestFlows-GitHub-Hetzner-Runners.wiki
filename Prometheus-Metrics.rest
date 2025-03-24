@@ -1,12 +1,12 @@
 :✅ Available:
     >= 1.8
 
+The service exposes a Prometheus metrics endpoint at port 9090 (default) that provides detailed information about the runners, servers, jobs, and service health.
+
 :❗Warning:
    This feature is still experimental and the metrics are subject to change in future releases.
    Please do not rely on specific metric names or labels in production environments without
    proper versioning.
-
-The service exposes a Prometheus metrics endpoint at port 9090 (default) that provides detailed information about the runners, servers, jobs, and service health.
 
 =============
 Configuration
