@@ -1,0 +1,70 @@
+-----------------------------
+Embedded Monitoring Dashboard
+-----------------------------
+
+The service provides an embedded monitoring dashboard accessible through a web browser. The dashboard is automatically tunneled through SSH, ensuring secure access without exposing ports to the internet.
+
+The dashboard can be accessed using the following commands:
+
+* `dashboard` - Opens the dashboard for the local service
+* `cloud dashboard` - Opens the dashboard for the cloud service
+* `cloud --host <IP> dashboard` - Opens the dashboard for a specific cloud service by IP address
+
+:❗Note:
+   When using `cloud --host <IP> dashboard`, the Hetzner API key is not required. However,
+   the user's SSH key must be configured using either the `ssh-key <Specifying-SSH-Key>`_ or
+   `additional-ssh-keys <Specifying-Additional-SSH-Keys>`_ options.
+
+=======
+Example
+=======
+
+Below is a live demonstration of the dashboard monitoring runners for the `altinity/clickhouse-regression <https://github.com/altinity/clickhouse-regression>`_ project.
+
+.. image:: https://raw.githubusercontent.com/testflows/TestFlows-GitHub-Hetzner-Runners/master/docs/images/embedded-monitoring-dashboard.gif
+   :align: center
+   :width: 790px
+   :alt: Embedded Monitoring Dashboard
+
+========
+Features
+========
+
+The dashboard provides real-time monitoring of:
+
+* Gauges
+  * Service heartbeat
+  * Cost per hour (€/h)
+  * Total servers
+  * Total runners
+  * Queued jobs
+  * Running jobs
+  * Scale-up errors
+
+* System Information
+  * Service configuration and settings
+
+* Cost Monitoring
+  * Real-time cost per hour tracking
+  * Historical cost trends
+
+* Server Management
+  * Server status (running, off, initializing, ready, busy)
+  * Server details and state visualization
+
+* Runner Monitoring
+  * Runner status (online, offline, busy)
+  * Runner details and state visualization
+
+* Job Tracking
+  * Queued and running jobs
+  * Job wait times, run times, and labels
+  * Job status visualization
+
+* Error Monitoring
+  * Scale-up errors in the last hour
+  * Error details and visualization
+
+* Log Messages
+  * Last 100 log messages
+  * Download full log file

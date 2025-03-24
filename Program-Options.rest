@@ -9,6 +9,18 @@ The following options are supported:
 * **--license**
   show the program's license and exit
 
+* **--dashboard-port port** (✅ New in >= 1.8)
+  port for the dashboard web interface, default: *8090*
+
+* **--dashboard-host host** (✅ New in >= 1.8)
+  host address to bind the dashboard server to, default: *127.0.0.1*
+
+* **--metrics-port port** (✅ New in >= 1.8)
+  port for the Prometheus metrics endpoint, default: *9090*
+
+* **--metrics-host host** (✅ New in >= 1.8)
+  host address to bind the metrics server to, default: *127.0.0.1*
+
 * **-r {on,off}, --recycle {on,off}**
   turn on or off recycling of powered-off servers, either 'on' or 'off', default: *on*
 
@@ -107,6 +119,9 @@ The following options are supported:
 
   * *command*
 
+    * **dashboard** (✅ New in >= 1.8)
+      open dashboard in web browser
+
     * **delete**
       delete all servers
 
@@ -169,6 +184,10 @@ The following options are supported:
 
       * **-n server, --name server**
         deployment server name, default: *github-hetzner-runners*
+
+      * **--host host** (✅ New in >= 1.8)
+        host (IP or hostname) of the cloud service server to connect to directly via SSH,
+        bypassing IP lookup by name using the Hetzner API
 
       * **deploy**
         deploy cloud service
@@ -252,6 +271,18 @@ The following options are supported:
 
         * **command**
           print ssh command to cloud service
+
+      * **dashboard** (✅ New in >= 1.8)
+        open dashboard through SSH tunnel to cloud service
+
+        * **--local-port port**
+          local port for SSH tunnel, default: *7090*
+
+        * **--remote-port port**
+          remote dashboard port, default: *--dashboard-port*
+
+        * **--timeout seconds**
+          timeout for establishing SSH tunnel, default: *30* seconds
 
     * **service**
       service commands

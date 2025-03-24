@@ -51,7 +51,7 @@ Features
 * cost-efficient on-demand runners using `Hetzner Cloud <https://www.hetzner.com/cloud>`_
 * supports server recycling to minimize costs
 * simple configuration, no Webhooks, no need for AWS lambdas, and no need to setup any GitHub application
-* supports specifying custom runner server types, images, and locations using job labels
+* supports specifying custom runner server types, images, and locations using job labels with fallback options for server types and locations
 * self-contained program that you can use to deploy, redeploy, and manage the service on a cloud instance
 * supports x64 (x86) and ARM64 (arm) runners
 * supports IPv6 only runners
@@ -63,6 +63,7 @@ Features
 * supports efficient GitHub API usage using HTTP caching and conditional requests
 * supports meta labels to keep your job label list short
 * supports estimating the cost of a job, a run, or a set of runs
+* supports prometheus metrics endpoint and embedded dashboard for monitoring
 
 ===========
 Limitations
@@ -122,4 +123,5 @@ Table of Contents
 * `Handling Failing Conditions <Handling-Failing-Conditions>`_
 * `Meta Labels <Meta-Labels>`_
 * `Estimating Costs <Estimating-Costs>`_
+* `Embedded Monitoring Dashboard <Embedded-Monitoring-Dashboard>`_
 * `Program Options <Program-Options>`_

@@ -37,3 +37,38 @@ you must define the **runs-on** as follows:
 
    job-name:
       runs-on: [self-hosted, type-cax21, image-arm-system-ubuntu-22.04]
+
+---------------------
+Multiple Server Types
+---------------------
+
+:✅ Available:
+    >= 1.8
+
+You can specify multiple server types that will be tried in order, with each server type being attempted in all specified locations.
+This is useful when you want to have fallback options if your preferred server type is not available.
+The server types will be tried in the order they are specified.
+
+For example, to try a *cx22* server first, and if that's not available, fall back to a *cpx11* server:
+
+.. code-block:: yaml
+
+   job-name:
+      runs-on: [self-hosted, type-cx22, type-cpx11]
+
+You can also combine multiple server types with multiple locations.
+In this case, the system will try each server type first, then each location for that server type.
+For example, if you specify locations *nbg1* and *fsn1* with server types *cpx21* and *cx22*, the system will try them in this order:
+
+1. *cx22* in *nbg1*
+2. *cx22* in *fsn1*
+3. *cpx11* in *nbg1*
+4. *cpx11* in *fsn1*
+
+Here's an example configuration:
+
+.. code-block:: yaml
+
+   job-name:
+      runs-on: [self-hosted, type-cx22, type-cpx11, in-nbg1, in-fsn1]
+

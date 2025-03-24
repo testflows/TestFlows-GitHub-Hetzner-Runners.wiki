@@ -7,7 +7,12 @@ You can specify a custom logger configuration using a configuration file.
 The logger configuration is specified in the configuration file using the **logger_config** object.
 For more information about the logger configuration, see `Configuration dictionary schema <https://docs.python.org/3/library/logging.config.html#logging-config-dictschema>`_ in the Python documentation.
 
-Any custom logger configuration must at least define **stdout** and **rotating_service_logfile** handlers
+
+:❗Warning:
+  Starting with version >= 1.8 `rotating_service_logfile` handler was renamed to `rotating_logfile`
+  and this handler is mandatory.
+
+Any custom logger configuration must at least define **stdout** and **rotating_logfile** handlers
 as well as configure **testflows.github.hetzner.runners** in the **loggers**.
 
 For example,
@@ -30,7 +35,7 @@ For example,
                       formatter: standard
                       class: testflows.github.hetzner.runners.logger.StdoutHandler
                       stream: "ext://sys.stdout"
-                  rotating_service_logfile:
+                  rotating_logfile:
                       level: DEBUG
                       formatter: standard
                       class: testflows.github.hetzner.runners.logger.RotatingFileHandler
@@ -42,10 +47,10 @@ For example,
                       level: INFO
                       handlers:
                           - stdout
-                          - rotating_service_logfile
+                          - rotating_logfile
 
-If the logger configuration is using a custom format for the **rotating_service_logfile**, then a custom **logger_format** object
-must be defined to specify the format of the service's rotating log file, which is needed for the **service log** and **cloud log** commands.
+If the logger configuration is using a custom format for the **rotating_logfile**, then a custom **logger_format** object
+must be defined to specify the format of the rotating log file, which is needed for the **service log** and **cloud log** commands.
 
 For the example above, the custom **logger_format** is the following:
 

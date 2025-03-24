@@ -34,4 +34,5 @@
 * `Listing Images <Listing-Images>`_
 * `Deleting Images <Deleting-Images>`_
 * `Creating Custom Images <Creating-Custom-Images>`_
+* `Embedded Monitoring Dashboard <Embedded-Monitoring-Dashboard>`_
 * `Program Options <Program-Options>`_
