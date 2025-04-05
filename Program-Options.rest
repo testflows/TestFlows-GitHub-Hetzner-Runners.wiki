@@ -9,6 +9,9 @@ The following options are supported:
 * **--license**
   show the program's license and exit
 
+* **-p path, --project path** (✅ New in >= 1.8)
+  project configuration file, default: currently set project or *None*
+
 * **--dashboard-port port** (✅ New in >= 1.8)
   port for the dashboard web interface, default: *8090*
 
@@ -390,3 +393,64 @@ The following options are supported:
         
         * **--server-name name**
           server name, default: snapshot-server
+    
+    * **projects** (✅ New in >= 1.8)
+      project management commands
+
+      * **list**
+        list all projects
+
+        * **--show-tokens**
+          show full tokens instead of masking them
+
+      * **add**
+        add a new project
+
+        * **name**
+          project name (required)
+
+        * **--hetzner-token token**
+          Hetzner Cloud token
+
+        * **--github-token token**
+          GitHub token
+
+        * **--github-repository repository**
+          GitHub repository
+
+        * **--config path**
+          configuration file
+
+      * **update**
+        update a project
+
+        * **name**
+          project name (required)
+
+        * **--hetzner-token token**
+          Hetzner Cloud token
+
+        * **--github-token token**
+          GitHub token
+
+        * **--github-repository repository**
+          GitHub repository
+
+        * **--config path**
+          configuration file
+
+      * **delete**
+        delete a project
+
+        * **name**
+          project name (required)
+
+      * **set**
+        set current project
+
+        * **name**
+          project name (required)
+
+      * **unset**
+        unset current project
+
