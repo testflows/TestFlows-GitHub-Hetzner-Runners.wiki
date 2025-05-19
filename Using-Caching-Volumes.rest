@@ -28,39 +28,41 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 * Implementing an automatic cleanup procedure in your workflow
 * Manually deleting the volumes using the ``volumes delete`` command
 
+=====
+Facts                                                                                                         |
+=====
 
-:Facts:                                                                                                                  |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | You can add from ``1`` to ``16`` volumes                                                                                   |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volume size is from ``10GB`` (by default) to ``10240GB`` (10TB)                                                            |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volumes are added using a runner label in the format                                                                       |
-    | ``volume-<name_without_dashes>[-<size>GB]`` (size is optional)                                                             |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volumes are resized automatically by updating a volume label or manually using the                                         |
-    | ``volumes resize`` command                                                                                                 |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volume size is not taken into account during attach process:                                                               |
-    | - Smaller volumes can be attached to runners requesting larger size and are automatically resized                          |
-    | - Larger volumes can be attached to runners requesting smaller size                                                        |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | New volumes are created automatically when no existing one is available                                                    |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volumes are attached only when a new server is created and                                                                 |
-    | recyclable servers keep their volumes attached                                                                             |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volume name defines a group of physical Hetzner volumes                                                                    |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volumes are architecture, OS flavor, and OS version dependent based on server image attributes                             |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volumes are created per location (e.g. servers `in-nbg1` can't use volumes from `in-fsn1`)                                 |
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Volumes are never deleted automatically and must be deleted manually using ``volumes delete`` command                      |                                                  
-    +----------------------------------------------------------------------------------------------------------------------------+
-    | Maximum number of volumes for a given volume-name group depends on the maximum number of concurrent jobs                   |
-    | that request the same volume label                                                                                         |
-    +----------------------------------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------------------------------------------+
+| You can add from ``1`` to ``16`` volumes                                                                                   |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volume size is from ``10GB`` (by default) to ``10240GB`` (10TB)                                                            |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volumes are added using a runner label in the format                                                                       |
+| ``volume-<name_without_dashes>[-<size>GB]`` (size is optional)                                                             |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volumes are resized automatically by updating a volume label or manually using the                                         |
+| ``volumes resize`` command                                                                                                 |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volume size is not taken into account during attach process:                                                               |
+| - Smaller volumes can be attached to runners requesting larger size and are automatically resized                          |
+| - Larger volumes can be attached to runners requesting smaller size                                                        |
++----------------------------------------------------------------------------------------------------------------------------+
+| New volumes are created automatically when no existing one is available                                                    |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volumes are attached only when a new server is created and                                                                 |
+| recyclable servers keep their volumes attached                                                                             |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volume name defines a group of physical Hetzner volumes                                                                    |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volumes are architecture, OS flavor, and OS version dependent based on server image attributes                             |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volumes are created per location (e.g. servers `in-nbg1` can't use volumes from `in-fsn1`)                                 |
++----------------------------------------------------------------------------------------------------------------------------+
+| Volumes are never deleted automatically and must be deleted manually using ``volumes delete`` command                      |                                                  
++----------------------------------------------------------------------------------------------------------------------------+
+| Maximum number of volumes for a given volume-name group depends on the maximum number of concurrent jobs                   |
+| that request the same volume label                                                                                         |
++----------------------------------------------------------------------------------------------------------------------------+
 
 ====================
 Adding Volume to Job
