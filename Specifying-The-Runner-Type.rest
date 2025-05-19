@@ -56,6 +56,23 @@ For example, to try a *cx22* server first, and if that's not available, fall bac
    job-name:
       runs-on: [self-hosted, type-cx22, type-cpx11]
 
+:✅ Available:
+    >= 1.9, you can also use a composite label value:
+
+    .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22-cpx11]
+
+    This is useful when building the **runs-on** labels dynamically, for example:
+    
+    .. code-block:: yaml
+
+      runs-on: [
+        "self-hosted",
+        "${{ inputs.runner_type }}"
+      ]
+
 You can also combine multiple server types with multiple locations.
 In this case, the system will try each server type first, then each location for that server type.
 For example, if you specify locations *nbg1* and *fsn1* with server types *cpx21* and *cx22*, the system will try them in this order:
