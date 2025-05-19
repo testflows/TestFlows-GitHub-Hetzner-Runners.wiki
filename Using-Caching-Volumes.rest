@@ -39,10 +39,13 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 +----------------------------------------------------------------------------------------------------------------------------+
 | You can add from ``1`` to ``16`` volumes.                                                                                  |
 +----------------------------------------------------------------------------------------------------------------------------+
-| Volume size is from ``10GB`` to ``10240GB`` (10TB). If volume size is not specified, the default is ``10GB`` and           |                                                      | is the minimum volume size.                                                                                                |
+| Volume size is from ``10GB`` to ``10240GB`` (10TB). If volume size is not specified, the default is ``10GB`` (the minimum).|                                                      
 +----------------------------------------------------------------------------------------------------------------------------+
 | Volumes are added using a runner label in the format                                                                       |
 | ``volume-<name_without_dashes>[-<size>GB]`` (size is optional).                                                            |
++----------------------------------------------------------------------------------------------------------------------------+
+| First volume name starting with ``cache`` like ``volume-cache`` or ``volume-cache_artifacts``                              |
+| is used as for default caching.                                                                                            |
 +----------------------------------------------------------------------------------------------------------------------------+
 | Volumes are resized automatically by updating a volume label or manually using the                                         |
 | ``volumes resize`` command.                                                                                                |
@@ -67,15 +70,22 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 | Maximum number of volumes for a given volume-name group depends on the maximum number of concurrent jobs                   |
 | that request the same volume label.                                                                                        |
 +----------------------------------------------------------------------------------------------------------------------------+
+| All volumes are mounted to the `/mnt/<volume_name>` directory that is set by default to have ``ubuntu:ubuntu`` ownership.  |
++----------------------------------------------------------------------------------------------------------------------------+
 
-====================
-Adding Volume to Job
-====================
+=================
+⚙️ Adding Volume
+=================
 
 To use caching volumes in your workflow job, add the volume label to your runner specification.
-The label format is ``volume-{name}[-{size}GB]``, where:
+The label format is ``volume-{name_without_dashes}[-{size}GB]``, where:
 
-* ``{name}`` is the name of your cache volume (defines volume group)
+* ``{name}`` is the name of your cache volume (defines volume group).
+  **No dashes are allowed — use underscores instead.**
+  
+  * ✅ ``volume-this_is_my_custom_volume_name-20GB`` — correct
+  * ❌ ``volume-this-is-my-custom-volume-name-20GB`` — **incorrect**
+
 * ``{size}GB`` (optional) is the size in GB (e.g., ``20GB``), if not specified the default is ``10GB``
 
 .. code-block:: yaml
@@ -83,11 +93,39 @@ The label format is ``volume-{name}[-{size}GB]``, where:
     jobs:
       build:
         runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+
+:✋ Note:
+    Jobs that use the same volume name will share the same volume group irrespective of the volume size.
+
+For the example below, both ``build`` and ``archive`` jobs will use the same volume-name group ``cache``.
+If ``build`` and ``archive`` jobs run in parallel, and there are enough runners available, then different volumes will be used for each job.
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
+
+      archive:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+
+===========================
+📁 Volume mount points
+===========================
+
+All volumes are mounted to the `/mnt/<volume_name>` directory.  
+By default, the ownership is set to ``ubuntu:ubuntu``.
+
+For example:
+
+* ``volume-cache`` → ``/mnt/cache``
+* ``volume-artifacts`` → ``/mnt/artifacts``
+* ``volume-cache_builds`` → ``/mnt/cache_builds``
         
 
-================
-Multiple Volumes
-================
+===================
+🧩 Multiple Volumes
+===================
 
 You can specify multiple caching volumes for a single job runner by adding multiple volume labels:
 
