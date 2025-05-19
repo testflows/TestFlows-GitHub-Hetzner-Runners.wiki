@@ -30,6 +30,30 @@ For example, to try *nbg1* first, and if that's not available, fall back to *fsn
    job-name:
       runs-on: [self-hosted, type-cx22, in-nbg1, in-fsn1]
 
+
+:✅ Available:
+    >= 1.9, you can also use a composite label value:
+
+    .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, in-nbg1-fsn1]
+
+    A composite label value will be treated as a meta-label and expanded to:
+
+    .. code-block:: yaml
+       
+       runs-on: [type-nbg1-fsn1, type-nbg1, type-fsn1]
+
+    This is useful when building the **runs-on** labels dynamically, for example:
+    
+    .. code-block:: yaml
+
+      runs-on: [
+        "self-hosted",
+        "${{ inputs.runner_location }}"
+      ]
+
 When combined with multiple server types, the system will try each server type first, then each location for that server type.
 For example, if you specify locations *nbg1* and *fsn1* with server types *cx22* and *cpx11*,
 the system will try them in this order:
