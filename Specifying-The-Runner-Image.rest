@@ -5,12 +5,13 @@ You can also use the **image-{architecture}-{type}-{name}** runner label to spec
 
 Where,
 
-* **{architecture}** is either *x86* or *arm*
+* **{architecture}** is either *x86* or *arm* 
+  ✅ Available: >= 1.9, you can also use `arm64` and `aarch64` aliases.
 * **{type}** is either *system*, *snapshot*, *backup*, or *app*
 * **{name}** must be a valid Hetzner Cloud image name, for *system* or *app* type, such as *ubuntu-22.04*,
   or a description, for *backup* or *snapshot* type.
 
-For example,
+For example, for `x86`:
 
 :ubuntu-20.04:
 
@@ -35,3 +36,61 @@ For example,
 
       job-name:
          runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-snapshot-snapshot_description]
+
+For example, for `arm`:
+
+:ubuntu-20.04:
+
+   .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm-system-ubuntu-20.04]
+
+   ✅ Available: >= 1.9, you can also use `arm64` or `aarch64` aliases:
+
+   .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm64-system-ubuntu-20.04]
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-aarch64-system-ubuntu-20.04]
+
+
+
+
+:docker-ce app:
+
+   .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm-app-docker-ce]
+
+   ✅ Available: >= 1.9, you can also use `arm64` or `aarch64` aliases:
+
+   .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm64-app-docker-ce]
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-aarch64-app-docker-ce]
+
+:snapshot:
+   For snapshots, specify **description** as the name. Snapshot descriptions
+   must be unique.
+
+   .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm-snapshot-snapshot_description]
+
+   ✅ Available: >= 1.9, you can also use `arm64` or `aarch64` aliases:
+
+   .. code-block:: yaml
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm64-snapshot-snapshot_description]
+
+      job-name:
+         runs-on: [self-hosted, type-cx22, in-fsn1, image-aarch64-snapshot-snapshot_description]
