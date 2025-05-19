@@ -35,7 +35,7 @@ For example, to try *nbg1* first, and if that's not available, fall back to *fsn
     >= 1.9, you can also use a composite label value:
 
     :⚠️ Warning:
-        **Composite label values do not work inside meta variables.**
+        **Composite label values do not work inside meta labels.**
 
     .. code-block:: yaml
 
