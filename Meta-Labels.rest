@@ -18,11 +18,16 @@ More than one meta label can be defined.
 :⚠️ Warning:
    **Composite label values for `type-` and `in-` do not work inside meta labels.**
 
-   | ✅ ``--meta-label test-x86 "self-hosted,type-cx22,cpx11"`` — works  
+   | ✅ ``--meta-label test-x86 "self-hosted,type-cx22,type-cpx11"`` — works  
    | ❌ ``--meta-label test-x86 "self-hosted,type-cx22-cpx11"`` — **does not work**
 
 :✋ Note:
    The meta label is not replaced but expanded to include itself and any labels that are defined for it.
+
+   For example, ``--meta-label test-x86 "self-hosted,type-cx22,type-cpx11"``
+
+   | ``runs-on: [test-x86]`` — is expanded to
+   | ``runs-on: [self-hosted, test-x86, type-cx22, type-cpx11]``
 
 ================================================================
 Interaction with **--label-prefix** and **--with-label** options
