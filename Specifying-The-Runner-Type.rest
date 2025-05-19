@@ -60,7 +60,7 @@ For example, to try a *cx22* server first, and if that's not available, fall bac
     >= 1.9, you can also use a composite label value:
 
     :⚠️ Warning:
-        **Composite label values do not work with meta variables.**
+        **Composite label values do not work inside meta variables.**
 
     .. code-block:: yaml
 
