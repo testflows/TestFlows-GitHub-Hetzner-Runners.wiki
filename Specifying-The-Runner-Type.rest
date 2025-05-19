@@ -64,6 +64,12 @@ For example, to try a *cx22* server first, and if that's not available, fall bac
       job-name:
          runs-on: [self-hosted, type-cx22-cpx11]
 
+    A composite label value will be treated as a meta-label and expanded to:
+
+    .. code-block:: yaml
+       
+       runs-on: [type-cx22-cpx11, type-cx22, type-cpx11]
+
     This is useful when building the **runs-on** labels dynamically, for example:
     
     .. code-block:: yaml
