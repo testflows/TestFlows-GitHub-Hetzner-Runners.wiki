@@ -1,0 +1,100 @@
+Caching volumes provide persistent storage for your GitHub Actions runners, allowing you to cache Docker images,
+APT packages, Python virtual environments, build artifacts, and other data between workflow runs.
+This can significantly speed up your CI/CD pipelines by reducing download times and build times,
+as well as improve pipeline stability by minimizing dependency on external resources.
+
+========
+Overview
+========
+
+Caching volumes are Hetzner Cloud volumes that are automatically created and attached to your runners based
+on your specified runner labels. Each runner can have up to sixteen caching volumes,
+with each volume supporting up to 10TB of storage. The volumes persist between workflow runs.
+
+The volume label you specify in your runner configuration references a group of actual Hetzner volumes.
+When a new runner starts, the service automatically:
+
+* Attaches an existing matching volume if one is available
+* Creates a new volume if no matching volume exists or is available
+
+This automatic volume management ensures that your runners always have the necessary storage available
+while maintaining persistence of your cached data between workflow runs. The group of physical Hetzner volumes
+that comprise a named volume group form a distributed cache system. This system provides eventual consistency,
+for deterministic workloads where the same inputs consistently produce the same outputs,  
+where eventual consistency means that eventually all volumes in the named group will reach the same state.
+
+The cache volumes are cumulative between runs unless explicitly cleaned up. You can perform cleanup either:
+
+* Implementing an automatic cleanup procedure in your workflow
+* Manually deleting the volumes using the ``volumes delete`` command
+
+=====
+Facts
+=====
+
+| You can add from `1` to `16` volumes
+| Volumes size is from 10GB (by default) to 10,240GB (10TB)
+| Volumes are added using a runner label having format `volume-<name_without_dashes>[-<size>GB] (size is optional)
+| Volumes are resized automatically by updating a volume label or manually using `volumes resize` command
+| Volume size is not taken into account during attach process. Smaller volumes can be attached
+  to runners requesting bigger size and will be automatically resized and bigger volumes can be attached
+  to runners requesting smaller size
+| New volumes are created automatically when there is no existing one available
+| Volumes are attache only when new server is created and recyclable servers keep their volumes attached
+| Volume name defines a group of physical Hetzner volumes
+| Volumes are architecture, os flavor, and os version dependent based on the attributes of the server image
+| Volumes are created per location (e.g. servers `in-nbg1` can't use volumes `in-fsn1` etc.)
+| Volumes are never deleted automatically and must be deleted manually
+| The maximum number of volumes for a given volume name group depends on the maximum number of concurrent
+  running jobs that request the same volume label.
+
+
+====================
+Adding Volume to Job
+====================
+
+To use caching volumes in your workflow job, add the volume label to your runner specification.
+The label format is ``volume-{name}[-{size}GB]``, where:
+
+* ``{name}`` is the name of your cache volume (defines volume group)
+* ``{size}GB`` (optional) is the size in GB (e.g., ``20GB``), if not specified the default is ``10GB``
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+        
+
+================
+Multiple Volumes
+================
+
+You can specify multiple caching volumes for a single job runner by adding multiple volume labels:
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-10GB, volume-artifacts-20GB]
+
+
+========================================
+Volumes starting with the `cache` prefix
+========================================
+
+===============
+Volume Resizing
+===============
+
+==================================
+Volume Activation and Deactivation
+==================================
+
+=======================
+Listing Current Volumes
+=======================
+
+================
+Deleting Volumes
+================

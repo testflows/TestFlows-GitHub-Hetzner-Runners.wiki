@@ -1,7 +1,3 @@
-===============================================================
-Using Project Configuration Files
-===============================================================
-
 The `-p/--project` option allows you to specify a project configuration file that contains settings for a specific GitHub repository. This feature is particularly useful when you need to manage multiple runner projects, as each service instance can only handle one repository at a time and group runners are not supported.
 
 ==========
