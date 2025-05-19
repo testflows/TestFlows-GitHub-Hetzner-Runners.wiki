@@ -15,6 +15,12 @@ expanded to include itself as well as any other supported labels, such as:
 The meta labels can be defined using the **--meta-label** option.
 More than one meta label can be defined.
 
+:⚠️ Warning:
+   **Composite label values for `type-` and `in-` do not work inside meta labels.**
+
+   | ✅ ``--meta-label test-x86 "self-hosted,type-cx22,cpx11"`` — works  
+   | ❌ ``--meta-label test-x86 "self-hosted,type-cx22-cpx11"`` — **does not work**
+
 :✋ Note:
    The meta label is not replaced but expanded to include itself and any labels that are defined for it.
 
