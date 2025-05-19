@@ -7,9 +7,9 @@ as well as improve pipeline stability by minimizing dependency on external resou
     **Volumes are not deleted automatically.**
     Use Hetzner web console or ``volumes list`` and ``volumes delete`` commands to monitor and delete existing volumes manually.
 
-========
-Overview
-========
+============
+🧭 Overview
+============
 
 Caching volumes are Hetzner Cloud volumes that are automatically created and attached to your runners based
 on your specified runner labels. Each runner can have from ``1`` up to ``16`` caching volumes,
@@ -32,14 +32,14 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 * Implementing an automatic cleanup procedure in your workflow
 * Manually deleting the volumes using the ``volumes delete`` command
 
-=====
-Facts
-=====
+=========
+📌 Facts
+=========
 
 +----------------------------------------------------------------------------------------------------------------------------+
 | You can add from ``1`` to ``16`` volumes.                                                                                  |
 +----------------------------------------------------------------------------------------------------------------------------+
-| Volume size is from ``10GB`` (by default) to ``10240GB`` (10TB).                                                           |
+| Volume size is from ``10GB`` to ``10240GB`` (10TB). If volume size is not specified, the default is ``10GB`` and           |                                                      | is the minimum volume size.                                                                                                |
 +----------------------------------------------------------------------------------------------------------------------------+
 | Volumes are added using a runner label in the format                                                                       |
 | ``volume-<name_without_dashes>[-<size>GB]`` (size is optional).                                                            |
@@ -59,9 +59,8 @@ Facts
 +----------------------------------------------------------------------------------------------------------------------------+
 | Volume name defines a group of physical Hetzner volumes.                                                                   |
 +----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are architecture, OS flavor, and OS version dependent based on server image attributes.                            |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are created per location (e.g. servers `in-nbg1` can't use volumes from `in-fsn1`).                                |
+| Volumes are location, architecture, OS flavor, and OS version dependent based on server image attributes.                  |
+| Therefore, a new volume is created per location (e.g. servers `in-nbg1` can't use volumes from `in-fsn1`).                 |
 +----------------------------------------------------------------------------------------------------------------------------+
 | Volumes are never deleted automatically and must be deleted manually using ``volumes delete`` command.                     |                                                  
 +----------------------------------------------------------------------------------------------------------------------------+
