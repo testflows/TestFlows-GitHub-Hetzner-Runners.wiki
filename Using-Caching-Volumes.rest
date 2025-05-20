@@ -213,6 +213,46 @@ The default caching on the ``cache`` volume includes the following:
    :See ``docker`` setup script: 
        `scripts/docker.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/docker.sh>`_
 
+==========================
+🐍 Caching Python modules
+==========================
+
+The easiest way to cache Python modules is by using a virtual environment (``venv``) and
+binding a cache volume folder to the ``venv`` directory.
+
+For example:
+
+.. code-block:: yaml
+
+    - name: Setup Python cache
+      shell: bash
+      run: |
+        if [ -d "/mnt/cache" ]; then
+            PYTHON_CACHE_DIR="/mnt/cache/python3.12-venv"
+            mkdir -p "$PYTHON_CACHE_DIR" "$PWD/venv"
+            sudo mount --bind "$PYTHON_CACHE_DIR" "$PWD/venv"
+            echo "Using cached Python venv directory: $PYTHON_CACHE_DIR"
+        else
+            echo "No Python venv cache directory available, proceeding without caching"
+        fi
+
+To create and activate the virtual environment:
+
+.. code-block:: yaml
+
+    - name: Create and activate Python virtual environment
+      shell: bash
+      run: |
+        sudo apt-get install -y python3.12-venv
+
+        echo "Creating and activating Python virtual environment..."
+        if [ ! -f venv/bin/activate ]; then
+            python3 -m venv venv
+        fi
+
+        source venv/bin/activate
+        echo "PATH=$PATH" >> "$GITHUB_ENV"
+
 ==================
 📏 Volume resizing
 ==================
