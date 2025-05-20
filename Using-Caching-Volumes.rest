@@ -70,7 +70,10 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 | Maximum number of volumes for a given volume-name group depends on the maximum number of concurrent jobs                   |
 | that request the same volume label.                                                                                        |
 +----------------------------------------------------------------------------------------------------------------------------+
-| All volumes are mounted to the `/mnt/<volume_name>` directory that is set by default to have ``ubuntu:ubuntu`` ownership.  |
+| All volumes are mounted to the **/mnt/<volume_name>** directory that is set by default to have                             |
+| ``ubuntu:ubuntu`` ownership.                                                                                               |
++----------------------------------------------------------------------------------------------------------------------------+
+| The **/etc/hetzner-volumes** files contains information about all volumes mounted on the runner.                           |   
 +----------------------------------------------------------------------------------------------------------------------------+
 
 =================
