@@ -111,7 +111,7 @@ When defining caching volumes, follow these naming rules:
    - ✅ ``volume-python_wheels`` (defaults to 10GB)
 
 4. **Special handling for cache-prefixed names**:  
-   The **cache volume whose name starts with ** ``cache``is treated as a special **default caching volume**.  
+   The **cache volume whose name starts with ** ``cache`` is treated as a special **default caching volume**.  
    It is automatically used for caching. See: `Volumes starting with the cache prefix <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/wiki/Using-Caching-Volumes#volumes-starting-with-the-cache-prefix>`_.
 
 ===================
