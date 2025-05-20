@@ -9,6 +9,33 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
     Read this section carefully to understand how to properly configure and use caching volumes before using them.
     Always monitor your costs using Hetzner console and use the ``volumes list`` and ``volumes delete`` commands to manage volumes.
 
+=====================
+📚 Table of contents
+=====================
+
+* 🧭 `Overview <#-overview>`_
+* 📌 `Facts <#-facts>`_
+* 📝 `Naming conventions <#-naming-conventions>`_
+* 🔄 `Volume lifecycle <#-volume-lifecycle>`_
+* 🎯 `Volume Assignment <#-volume-assignment>`_
+* 🎨 `Design Patterns <#-design-patterns>`_
+* ✏️ `Adding volume <#-adding-volume>`_
+* 📁 `Volume mount points <#-volume-mount-points>`_
+* 🧩 `Multiple volumes <#-multiple-volumes>`_
+* ⚙️ `The /etc/hetzner-volumes <#-the-etc-hetzner-volumes>`_
+* 📦 `Volumes starting with the cache prefix <#-volumes-starting-with-the-cache-prefix>`_
+* 📦 `Caching APT packages <#-caching-apt-packages>`_
+* 🐍 `Caching Python modules <#-caching-python-modules>`_
+* 🐳 `Caching Docker images and build layers <#-caching-docker-images-and-build-layers>`_
+* 📊 `Monitoring <#-monitoring>`_
+* 📏 `Volume resizing <#-volume-resizing>`_
+* 🔴 `Volume deactivation <#-volume-deactivation>`_
+* 🟢 `Volume activation <#-volume-activation>`_
+* 📃 `Listing volumes <#-listing-volumes>`_
+* 🗑️ `Deleting volumes <#-deleting-volumes>`_
+* 🔒 `Security considerations <#-security-considerations>`_
+* 💸 `Reminder: monitor costs and cleanup <#-reminder-monitor-costs-and-cleanup>`_
+
 ============
 🧭 Overview
 ============
@@ -228,7 +255,7 @@ When designing your volume assignment strategy, consider these common patterns:
     * Account for security and isolation requirements
 
 =================
-⚙️ Adding volume
+✏️ Adding volume
 =================
 
 To use caching volumes in your workflow job, add the volume label to your runner specification.
