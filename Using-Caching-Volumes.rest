@@ -32,7 +32,7 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
 * 🔴 `Volume deactivation <#-volume-deactivation>`_
 * 🟢 `Volume activation <#-volume-activation>`_
 * 📃 `Listing volumes <#-listing-volumes>`_
-* 🗑️ `Deleting volumes <#-deleting-volumes>`_
+* 🗑️ `Deleting volumes <#%EF%B8%8F-deleting-volumes>`_
 * 🔒 `Security considerations <#-security-considerations>`_
 * 💸 `Reminder: monitor costs and cleanup <#-reminder-monitor-costs-and-cleanup>`_
 
