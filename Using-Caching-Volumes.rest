@@ -267,7 +267,7 @@ Use the ``volumes list`` command to list current volumes.
     --all                 list all volumes (default if no other options are provided)
 
 
-:For example:
+:Example:
 
     .. code-block:: bash
         
