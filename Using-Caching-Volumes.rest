@@ -916,3 +916,19 @@ When using caching volumes with self-hosted runners, it's important to understan
   - Apply strict job labels or filters to prevent cross-contamination between environments.
   - Regularly audit volume contents and permissions if caching sensitive dependencies.
 
+=======================================
+💸 Reminder: monitor costs and cleanup
+=======================================
+
+While caching volumes greatly improve performance and pipeline stability, they also consume persistent storage
+that **accumulates over time** and **directly contributes to your Hetzner Cloud costs**.
+
+To avoid unnecessary expenses:
+
+- 🧹 **Regularly clean up** unused or outdated volumes using the ``volumes delete`` command
+- 🧠 **Design workflows** with optional cache cleanup steps (e.g. deleting large temporary files)
+- 📊 **Monitor usage and volume count** with ``volumes list`` and through the Hetzner Console
+- 📏 **Set appropriate volume sizes** instead of relying on the default (``10GB``)
+
+**You are responsible for volume lifecycle management. Unused volumes will remain active until
+manually removed.**
