@@ -25,7 +25,7 @@ When a new runner starts, the service automatically:
 
 This automatic volume management ensures that your runners always have the necessary storage available
 while maintaining persistence of your cached data between workflow runs. Multiple physical Hetzner volumes
-can share the same volume name, forming a distributed cache system. This system provides eventual consistency:
+can share the same cache volume name, forming a distributed cache system. This system provides eventual consistency:
 when multiple runners use the same volume name, they will eventually share the same cached data, assuming
 the workloads are deterministic (same inputs produce same outputs).
 
