@@ -213,9 +213,9 @@ The default caching on the ``cache`` volume includes the following:
    :See ``docker`` setup script: 
        `scripts/docker.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/docker.sh>`_
 
-===============
-Volume Resizing
-===============
+==================
+📏 Volume resizing
+==================
 
 All volumes are resized by default either by updating volume label or using the ``volume resize`` command.
 
@@ -242,14 +242,53 @@ and rerun your workflow.
         runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
 
 
-==================================
-Volume activation and deactivation
-==================================
+=====================================
+🔴 Volume activation and deactivation
+=====================================
 
-=======================
-Listing volumes
-=======================
+====================
+📃 Listing volumes
+====================
 
-================
-Deleting volumes
-================
+Use the ``volumes list`` command to list current volumes.
+
+.. code-block:: bash
+
+usage: github-hetzner-runners list [-h] [-n name] [-s name] [--id id] [--all] [--no-labels] [--no-volumes]
+
+List servers.
+
+options:
+  -h, --help            show this help message and exit
+  -n name, --name name  list all servers starting with the name
+  -s name, --server name
+                        list by server name
+  --id id               list by server id
+  --all                 list all servers (default if no other option is specified)
+  --no-labels           do not print labels
+  --no-volumes          do not print volumes
+
+
+====================
+🗑️ Deleting volumes
+====================
+
+Use the ``volumes delete`` command to delete volumes.
+
+.. code-block:: bash
+
+usage: github-hetzner-runners delete [-h] [-n name] [-s name] [--id id] [--all]
+
+Delete servers and their runners.
+
+Note that the cloud service server will not be deleted. If you do have one, use
+the 'cloud delete' command to delete it.
+
+options:
+  -h, --help            show this help message and exit
+  -n name, --name name  delete all servers starting with the name
+  -s name, --server name
+                        delete by server name
+  --id id               delete by server id
+  --all                 delete all servers
+
