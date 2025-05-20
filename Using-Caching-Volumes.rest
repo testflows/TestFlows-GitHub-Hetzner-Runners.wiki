@@ -489,7 +489,6 @@ and here an example syncing Docker job:
           # Since we're using a direct bind mount, no sync is needed
           # The cache is automatically updated as Docker writes to /var/lib/docker
 
-          sudo systemctl start docker
       else
           echo "/mnt/cache not available — skipping Docker cache sync"
       fi
