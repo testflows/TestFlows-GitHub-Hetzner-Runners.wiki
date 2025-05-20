@@ -416,7 +416,7 @@ Here are some caching techniques that work but not optimal:
 🍰 Simple Docker caching
 +++++++++++++++++++++++++
 
-The simple use case is when you can get away with just mounting directory located to on the caching
+The simple use case is when you can get away with just mounting directory located on the caching
 volume directly to ``/var/lib/docker``.
 
 This works under the following conditions:
