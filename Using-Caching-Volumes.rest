@@ -166,6 +166,55 @@ For example, if volume gets invalid data you will be able to find the volume nam
 Volumes starting with the `cache` prefix
 ========================================
 
+The first volume in list (sorted using Python **sort()** function), that starts with **cache** prefix is used for **default
+caching**.
+
+**Default caching will cache all resources needed for startup and setup.**
+
+:✋ Note:
+    If you don't want any caching to be enabled by default, avoid using volume names starting with the ``cache`` prefix.
+
+:❗ Warning:
+    To avoid confusion, it is recommended to have only one volume with ``cache`` prefix per job.
+
+For example,
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache_custom_name]
+
+The default caching on the ``cache`` volume includes the following:
+
+1. The **/var/cache/apt-archives** and **/var/lib/apt/lists** to cache all APT packages
+
+   .. code-block:: python
+
+       f"sudo mkdir -p /mnt/{volume_name}/apt-archives /mnt/{volume_name}/apt-lists /var/cache/apt/archives /var/lib/apt/lists"
+       f"sudo mount --bind /mnt/{volume_name}/apt-archives /var/cache/apt/archives"
+       f"sudo mount --bind /mnt/{volume_name}/apt-lists /var/lib/apt/lists"
+
+2. GitHub Actions runner binary
+
+   :See the startup script for `x64`:
+       `scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+
+   :See the startup script for `arm64`:
+       `scripts/startup-arm64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_
+
+3. Docker GPG and list
+
+   :See ``docker`` setup script: 
+       `scripts/docker.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/docker.sh>`_
+       with apt packages cached 
+
 ===============
 Volume Resizing
 ===============
