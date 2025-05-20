@@ -254,19 +254,31 @@ Use the ``volumes list`` command to list current volumes.
 
 .. code-block:: bash
 
-usage: github-hetzner-runners list [-h] [-n name] [-s name] [--id id] [--all] [--no-labels] [--no-volumes]
+    usage: github-hetzner-runners volumes list [-h] [-n name] [-v name] [--id id] [--all]
 
-List servers.
+    List volumes.
 
-options:
-  -h, --help            show this help message and exit
-  -n name, --name name  list all servers starting with the name
-  -s name, --server name
-                        list by server name
-  --id id               list by server id
-  --all                 list all servers (default if no other option is specified)
-  --no-labels           do not print labels
-  --no-volumes          do not print volumes
+    options:
+    -h, --help            show this help message and exit
+    -n name, --name name  list all volumes matching name
+    -v name, --volume name
+                            list by volume name
+    --id id               list by volume id
+    --all                 list all volumes (default if no other options are provided)
+
+
+:For example:
+
+    .. code-block:: bash
+        
+        github-hetzner-runners volumes list
+
+    .. code-block:: bash
+
+        20:34:13 🍀 Logging in to Hetzner Cloud
+        20:34:13 🍀 Getting a list of volumes
+        status     state,   name, actual name, id, size, location, server, created, format
+        🟢 available  active,  cache_pull_100_docker_images, cache_pull_100_docker_images-x86-ubuntu-22.04-1747506174049519, 102588112, 200GB, nbg1, none, 2025-05-17 18:22:57, ext4
 
 
 ====================
@@ -277,18 +289,17 @@ Use the ``volumes delete`` command to delete volumes.
 
 .. code-block:: bash
 
-usage: github-hetzner-runners delete [-h] [-n name] [-s name] [--id id] [--all]
+    usage: github-hetzner-runners volumes delete [-h] [-n name] [-v name] [--id id] [--all] [-f]
 
-Delete servers and their runners.
+    Delete volumes.
 
-Note that the cloud service server will not be deleted. If you do have one, use
-the 'cloud delete' command to delete it.
+    options:
+    -h, --help            show this help message and exit
+    -n name, --name name  delete all volumes matching name
+    -v name, --volume name
+                            delete by volume name
+    --id id               delete by volume id
+    --all                 delete all volumes
+    -f, --force           force delete volumes even if they are attached to a server
 
-options:
-  -h, --help            show this help message and exit
-  -n name, --name name  delete all servers starting with the name
-  -s name, --server name
-                        delete by server name
-  --id id               delete by server id
-  --all                 delete all servers
 
