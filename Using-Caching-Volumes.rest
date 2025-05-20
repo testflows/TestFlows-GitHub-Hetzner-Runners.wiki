@@ -218,10 +218,11 @@ The default caching on the ``cache`` volume includes the following:
 =======================
 
 To speed up package installation, you can cache downloaded `.deb` files and APT metadata by bind-mounting directories from a shared volume.
-**Caching of APT packages is done automatically during runner setup if one of the volumes starts with the ``cache`` prefix.** 
+
+**Caching of APT packages is done automatically during runner setup if one of the volumes starts with the cache prefix.** 
 
 :❗ Warning:
-   If you use a caching volume that starts with the ``cache`` prefix, this setup is done automatically — you do not need to perform these steps manually.
+   If you use a caching volume that starts with the ``cache`` prefix, this setup is done automatically — you do not need to perform these steps manually. See `Volumes starting with the cache prefix <#volumes-starting-with-the-cache-prefix>`_ for more information.
 
 
 Here is an example of how you can do it manually if you don't have any ``cache`` prefix volumes:
