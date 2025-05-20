@@ -173,7 +173,6 @@ caching**.
 
 :✋ Note:
     If you don't want any caching to be enabled by default, avoid using volume names starting with the ``cache`` prefix.
-
 :❗ Warning:
     To avoid confusion, it is recommended to have only one volume with ``cache`` prefix per job.
 
@@ -218,14 +217,39 @@ The default caching on the ``cache`` volume includes the following:
 Volume Resizing
 ===============
 
+All volumes are resized by default either by updating volume label or using the ``volume resize`` command.
+
+:✋ Note:
+   You can only increase volume size. Decreasing volume size is not supported.
+:❗ Warning:
+   If you want to decrease volume size, you will have to delete and create a new volume.
+
+For example,
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
+
+To resize the volume ``cache`` from the default ``10GB`` to ``20GB``, update the label from ``volume-cache`` to ``volume-cache-20GB``
+and rerun your workflow.
+
+.. code-block:: yaml
+
+    jobs:
+      build:
+        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+
+
 ==================================
-Volume Activation and Deactivation
+Volume activation and deactivation
 ==================================
 
 =======================
-Listing Current Volumes
+Listing volumes
 =======================
 
 ================
-Deleting Volumes
+Deleting volumes
 ================
