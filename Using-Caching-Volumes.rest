@@ -23,7 +23,7 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
 * 📁 `Volume mount points <#-volume-mount-points>`_
 * 🧩 `Multiple volumes <#-multiple-volumes>`_
 * ⚙️ `The /etc/hetzner-volumes <#%EF%B8%8F-the-etchetzner-volumes>`_
-* 🏷️ `Volumes starting with the cache prefix <#-volumes-starting-with-the-cache-prefix>`_
+* 🏷️ `Volumes starting with the cache prefix <#%EF%B8%8F-volumes-starting-with-the-cache-prefix>`_
 * 📦 `Caching APT packages <#-caching-apt-packages>`_
 * 🐍 `Caching Python modules <#-caching-python-modules>`_
 * 🐳 `Caching Docker images and build layers <#-caching-docker-images-and-build-layers>`_
