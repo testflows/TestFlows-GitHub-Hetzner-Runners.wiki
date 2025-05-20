@@ -209,11 +209,10 @@ The default caching on the ``cache`` volume includes the following:
    :See the startup script for `arm64`:
        `scripts/startup-arm64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_
 
-3. Docker GPG and list
+3. Docker GPG, repository list, and APT packages.
 
    :See ``docker`` setup script: 
        `scripts/docker.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/docker.sh>`_
-       with apt packages cached 
 
 ===============
 Volume Resizing
