@@ -1,7 +1,7 @@
 Caching volumes provide persistent storage for your GitHub Actions runners, allowing you to cache Docker images,
 APT packages, Python virtual environments, build artifacts, and other data between workflow runs.
 This can significantly speed up your CI/CD pipelines by reducing download times and build times,
-as well as improve pipeline stability by minimizing dependency on external resources.
+as well as improve pipeline stability by minimizing dependency on repeatedly accessing external resources during each workflow run.
 
 :❗ Warning:
     **Volumes are not deleted automatically and can accumulate over time.**
