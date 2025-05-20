@@ -519,7 +519,7 @@ It is the requirement to partially cache contents of the ``/var/lib/docker/overl
 
 However, it is possible to achieve efficient caching using the following technique:
 
-1. The ``image`` and ``buildkit`` folder can mounted from cache directly as these do not consume much space
+1. The ``image`` and ``buildkit`` folder can be ``cp -a`` from cache and ``rsync``ed back to cache directly as these do not consume much space
 2. Before caching contents of ``overlay2`` folder, all containers must be stopped and removed.
    Then we need to selectively ``rsync`` only the new folders while skipping folders that we
    mounted during the setup. This has to be done on ``overlay2`` subfolder level.
