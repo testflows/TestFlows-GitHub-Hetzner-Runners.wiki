@@ -34,6 +34,14 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 * Implementing an automatic cleanup procedure in your workflow
 * Manually deleting the volumes using the ``volumes delete`` command
 
+Because volumes are assigned to jobs using runner labels, you have very flexible control over which volumes will be
+used by each job. This flexibility allows you to:
+
+* Share volumes between related jobs for efficient caching
+* Isolate volumes for sensitive or untrusted workflows
+* Control volume sizes per job requirements
+* Manage volume lifecycle independently for different job types
+
 =========
 📌 Facts
 =========
@@ -161,6 +169,63 @@ Caching volumes follow a defined lifecycle tied to job execution and runner prov
    Volumes are **never deleted automatically**.  
    To remove a volume, use the ``volumes delete`` command.
    Always ensure you have a backup of important data before deletion.
+
+=====================
+🎯 Volume Assignment
+=====================
+
+The volume assignment system provides granular control over how caching volumes are used in your workflows:
+
+1. **Job-Level Control**: Each job can specify exactly which volumes it needs through runner labels
+2. **Size Management**: Volume sizes can be tailored to specific job requirements
+3. **Isolation**: Different jobs can use different volumes to prevent cache contamination or thrashing (when jobs overwrite each other's cache)
+4. **Sharing**: Related jobs can share volumes to maximize cache efficiency
+5. **Lifecycle**: Volumes can be managed independently for different job types
+
+For example, you might have:
+
+* A build job using a large volume for Docker images
+* A test job using a smaller volume for test artifacts
+* A deployment job using a separate volume for deployment artifacts
+* All build, test, and deployment jobs using the same volume
+
+This flexibility ensures you can optimize your caching strategy for each specific use case.
+
+===================
+🎨 Design Patterns
+===================
+
+When designing your volume assignment strategy, consider these common patterns:
+
+1. **Shared Volume Pattern**
+
+   * Use the same volume label between jobs
+   * Cache accumulates data for all jobs
+   * Best for related jobs that benefit from shared dependencies
+   * Example: Multiple build jobs sharing Docker images
+
+2. **Isolated Volume Pattern**
+
+   * Use different volume names for different jobs
+   * Makes volumes more specific and easier to manage
+   * Best for jobs with unique caching needs but will result in more physical volumes
+   * Example: Separate volumes for build and test artifacts
+
+3. **Hierarchical Cache Pattern**
+
+   * Use the same volume with structured subdirectories
+   * Organize cache by version, PR, or job name
+   * Example: ``/mnt/cache/<version>/<PR>`` or ``/mnt/cache/<job_name>``
+   * Best for complex workflows needing both isolation and sharing
+
+:✋ Note:
+    The volume assignment strategy will be highly use case specific.
+    Choose the pattern that best fits your project's needs:
+
+    * Consider job relationships and dependencies
+    * Evaluate cache reuse opportunities
+    * Plan for cache cleanup and volume management
+    * Account for security and isolation requirements
 
 =================
 ⚙️ Adding volume
