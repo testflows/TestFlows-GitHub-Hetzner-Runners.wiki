@@ -193,7 +193,6 @@ The label format is ``volume-{name_without_dashes}[-{size}GB]``, where:
 
 For the example below, both ``build`` and ``archive`` jobs will use the same volume-name group ``cache``.
 If ``build`` and ``archive`` jobs run in parallel, and there are enough runners available, then different volumes will be used for each job.
-See `Multiple volumes <#-multiple-volumes>`_ for more details.
 
 .. code-block:: yaml
 
