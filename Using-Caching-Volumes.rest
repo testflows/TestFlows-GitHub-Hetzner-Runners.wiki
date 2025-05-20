@@ -152,7 +152,7 @@ Caching volumes follow a defined lifecycle tied to job execution and runner prov
    
    - Cache volume name (the ``name`` part in the ``volume-<name>`` label)
    - Architecture (x86, arm)
-   - OS image (flavor, version)
+   - Image (OS flavor and version)
    - Location (e.g., ``in-fsn1``, ``in-nbg1``)
 
    This grouping ensures compatibility and optimal performance.
