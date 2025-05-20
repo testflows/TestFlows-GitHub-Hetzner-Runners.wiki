@@ -147,6 +147,7 @@ You can ``cat`` this file in your workflow to save this information.
 For example, if volume gets invalid data you will be able to find the volume name and id to delete it.
 
 .. code-block:: yaml
+
    run: |
         if [ -f "/etc/hetzner-volumes" ]; then
             echo "Hetzner volumes"
