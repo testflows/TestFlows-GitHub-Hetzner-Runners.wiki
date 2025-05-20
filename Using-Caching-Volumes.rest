@@ -77,6 +77,39 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 
 14. The file ``/etc/hetzner-volumes`` contains metadata about all volumes mounted on the runner.
 
+======================
+📝 Naming conventions
+======================
+
+When defining caching volumes, follow these naming rules:
+
+1. **No dashes in volume names**  
+   Volume names must not contain dashes (`-`) except in the required ``volume-`` prefix.  
+   For example, this is valid:
+
+   - ✅ ``volume-cache``  
+   
+   But the following is **not allowed**:
+
+   - ❌ ``volume-my-cache``
+
+   Instead, use underscores (`_`) to separate words:
+
+   - ✅ ``volume-cache_artifacts``
+
+2. **Prefix must be `volume-`**  
+   All volume labels must begin with the ``volume-`` prefix. This prefix identifies the label as a volume declaration and is required.
+
+3. **Optional size suffix**  
+   You can optionally specify a volume size in gigabytes by appending ``-<size>GB`` to the label:
+
+   - ✅ ``volume-cache_apt-100GB``  
+   - ✅ ``volume-python_wheels`` (defaults to 10GB)
+
+4. **Special handling for cache-prefixed names**  
+   The **first volume whose name starts with `cache`** is treated as a special **default caching volume**.  
+   It is automatically used for caching features such as Python `venv` or APT package archives.
+   👉 See: `Volumes starting with the cache prefix <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/wiki/Using-Caching-Volumes#volumes-starting-with-the-cache-prefix>`_.
 
 =================
 ⚙️ Adding volume
