@@ -254,24 +254,24 @@ You can use ``volumes deactivate`` command to change volume label to ``github-he
 :✋ Note:
    Deactivating a volume does not dettach it from any currently bound server.
 
-The procedure to deactivate the volume:
+The recommended procedure to deactivate the volume:
 
 1. Run the ``volumes deactivate`` command.
-2. If the volume is currently bound, delete the server to which the volume is bound to dettach it.
+2. If the volume is currently bound (check using the ``volumes list`` command), delete the server to which the volume is bound to dettach it.
 
 .. code-block:: bash
 
-usage: github-hetzner-runners volumes deactivate [-h] [-n name] [-v name] [--id id] [--all]
+    usage: github-hetzner-runners volumes deactivate [-h] [-n name] [-v name] [--id id] [--all]
 
-Deactivate volumes. This will prevent the volume to be attached to a new server.
+    Deactivate volumes. This will prevent the volume to be attached to a new server.
 
-options:
-  -h, --help            show this help message and exit
-  -n name, --name name  deactivate all volumes matching name
-  -v name, --volume name
-                        deactivate by volume name
-  --id id               deactivate by volume id
-  --all                 deactivate all volumes
+    options:
+    -h, --help            show this help message and exit
+    -n name, --name name  deactivate all volumes matching name
+    -v name, --volume name
+                            deactivate by volume name
+    --id id               deactivate by volume id
+    --all                 deactivate all volumes
 
 ========================
 🟢 Volume activation
@@ -282,17 +282,17 @@ so that it will be available to be attached during the next scale up cycle.
 
 .. code-block:: bash
 
-usage: github-hetzner-runners volumes activate [-h] [-n name] [-v name] [--id id] [--all]
+    usage: github-hetzner-runners volumes activate [-h] [-n name] [-v name] [--id id] [--all]
 
-Activate volumes.This will allow the volume to be attached to a new server.
+    Activate volumes.This will allow the volume to be attached to a new server.
 
-options:
-  -h, --help            show this help message and exit
-  -n name, --name name  activate all volumes matching name
-  -v name, --volume name
-                        activate by volume name
-  --id id               activate by volume id
-  --all                 activate all volumes
+    options:
+    -h, --help            show this help message and exit
+    -n name, --name name  activate all volumes matching name
+    -v name, --volume name
+                            activate by volume name
+    --id id               activate by volume id
+    --all                 activate all volumes
 
 
 ====================
