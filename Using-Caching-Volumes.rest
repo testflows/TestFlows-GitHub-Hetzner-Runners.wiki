@@ -136,7 +136,7 @@ Caching volumes follow a defined lifecycle tied to job execution and runner prov
 
 :**Deactivation and activation**:
    Volumes can be deactivated to prevent them from being attached to new servers, and reactivated when needed.
-   This is useful for managing volume lifecycle and costs. Use the ``volumes deactivate`` command (see `Volume deactivation <#-volume-deactivation>`_) 
+   This is useful for manual volume management. Use the ``volumes deactivate`` command (see `Volume deactivation <#-volume-deactivation>`_) 
    and ``volumes activate`` command (see `Volume activation <#-volume-activation>`_).
 
 :**Resizing**:  
