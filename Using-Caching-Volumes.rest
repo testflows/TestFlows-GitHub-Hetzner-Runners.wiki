@@ -357,7 +357,8 @@ The recommended procedure to deactivate the volume:
 ========================
 
 You can use ``volumes activate`` command to change volume label back to ``github-hetzner-runner-volume=active``
-so that it will be available to be attached during the next scale up cycle.
+so that it will be available to be attached during the next scale up cycle after the volume was dettached using
+the ``volumes deactivate`` command (See `Volume deactivation <#-volume-deactivation>`_).
 
 .. code-block:: bash
 
