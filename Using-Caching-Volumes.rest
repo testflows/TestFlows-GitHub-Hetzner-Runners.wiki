@@ -3,9 +3,11 @@ APT packages, Python virtual environments, build artifacts, and other data betwe
 This can significantly speed up your CI/CD pipelines by reducing download times and build times,
 as well as improve pipeline stability by minimizing dependency on external resources.
 
-:❗Warning:
-    **Volumes are not deleted automatically.**
-    Use Hetzner web console or ``volumes list`` and ``volumes delete`` commands to monitor and delete existing volumes manually.
+:❗ Warning:
+    **Volumes are not deleted automatically and can accumulate over time.**
+    **Depending on your specific use case, the number of automatically created volumes can be very large.**
+    **Read this section carefully to understand how to properly configure and use caching volumes before using them.**
+    **Always monitor your costs using Hetzner console and use the ``volumes list`` and ``volumes delete`` commands to manage volumes.**
 
 ============
 🧭 Overview
@@ -22,10 +24,10 @@ When a new runner starts, the service automatically:
 * Creates a new volume if no matching volume exists or is available
 
 This automatic volume management ensures that your runners always have the necessary storage available
-while maintaining persistence of your cached data between workflow runs. The group of physical Hetzner volumes
-that comprise a named volume group form a distributed cache system. This system provides eventual consistency,
-for deterministic workloads where the same inputs consistently produce the same outputs,  
-where eventual consistency means that eventually all volumes in the named group will reach the same state.
+while maintaining persistence of your cached data between workflow runs. Multiple physical Hetzner volumes
+can share the same volume name, forming a distributed cache system. This system provides eventual consistency:
+when multiple runners use the same volume name, they will eventually share the same cached data, assuming
+the workloads are deterministic (same inputs produce same outputs).
 
 The cache volumes are cumulative between runs unless explicitly cleaned up. You can perform cleanup either:
 
@@ -118,33 +120,40 @@ Caching volumes follow a defined lifecycle tied to job execution and runner prov
 
 :**Creation**:  
    New volumes are created automatically when no existing volume with the requested label is available.
+   The creation process is triggered when a new runner starts and no matching volume is found.
 
 :**Attachment**:  
    Volumes are attached **only when a new runner server is created**.  
    If a server is recyclable, it retains its attached volumes between jobs.
+   The attachment process happens after volume creation or when an existing volume is found.
 
-:**Dettachment**:
-   Volumes are dettached automatically when server is deleted after which point they become available to
+:**Detachment**:
+   Volumes are detached automatically when a server is deleted. After detachment, they become available to
    be automatically attached to a new server if they were not deactivated using the ``volumes deactivate`` command.
 
 :**Deactivation and activation**:
-   Volumes can be deactivated and activated using the ``volumes deactivate`` and ``volumes activate`` command.
+   Volumes can be deactivated to prevent them from being attached to new servers, and reactivated when needed.
+   This is useful for managing volume lifecycle and costs. Use the ``volumes deactivate`` command (see `Volume deactivation <#-volume-deactivation>`_) 
+   and ``volumes activate`` command (see `Volume activation <#-volume-activation>`_).
 
 :**Resizing**:  
-   Volumes can be resized:
+   Volumes can be resized in two ways:
      a. Automatically by updating the size in the volume label (e.g., from `-10GB` to `-50GB`)
      b. Manually using the ``volumes resize`` command
+   Note that you can only increase volume size, not decrease it. See `Volume resizing <#-volume-resizing>`_ for more details.
 
 :**Reuse**:  
    Volumes are reused across jobs and runners, grouped by:
-     a. Cache volume name (the `name` part in the `volume-<name>` label)
+     a. Cache volume name (the ``name`` part in the ``volume-<name>`` label)
      b. Architecture (x86, arm)
      c. OS image (flavor, version)
      d. Location (e.g., `in-fsn1`, `in-nbg1`)
+   This grouping ensures compatibility and optimal performance.
 
 :**Deletion**:  
    Volumes are **never deleted automatically**.  
    To remove a volume, use the ``volumes delete`` command.
+   Always ensure you have a backup of important data before deletion.
 
 =================
 ⚙️ Adding volume
@@ -163,20 +172,25 @@ The label format is ``volume-{name_without_dashes}[-{size}GB]``, where:
 
 .. code-block:: yaml
 
+    # Example of a job using a caching volume
     jobs:
       build:
         runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
 
 :✋ Note:
     Jobs that use the same volume name will share the same volume group irrespective of the volume size.
+    See `Volume lifecycle <#-volume-lifecycle>`_ for more details.
 :✋ Note:
     If volume size is not specified, the default size is ``10GB``.
+    See `Volume resizing <#-volume-resizing>`_ for more information about volume sizes.
 
 For the example below, both ``build`` and ``archive`` jobs will use the same volume-name group ``cache``.
 If ``build`` and ``archive`` jobs run in parallel, and there are enough runners available, then different volumes will be used for each job.
+See `Multiple volumes <#-multiple-volumes>`_ for more details.
 
 .. code-block:: yaml
 
+    # Example of jobs sharing the same volume group
     jobs:
       build:
         runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
@@ -217,10 +231,11 @@ You can specify multiple caching volumes for a single job runner by adding multi
 The ``/etc/hetzner-volumes`` file is automatically created that defines all volumes mounted on the runner.
 You can ``cat`` this file in your workflow to save this information.
 
-For example, if volume gets invalid data you will be able to find the volume name and id to delete it.
+For example, if a volume gets invalid data you will be able to find the volume name and id to delete it.
 
 .. code-block:: yaml
 
+   # Example of checking mounted volumes
    run: |
         if [ -f "/etc/hetzner-volumes" ]; then
             echo "Hetzner volumes"
@@ -229,6 +244,7 @@ For example, if volume gets invalid data you will be able to find the volume nam
 
 .. code-block:: bash
 
+   # Example output showing volume details
    name,id,size,mount,device,used,free,usage
    cache-x86-ubuntu-unknown-1747486837257882,102587536,20GB,/mnt/cache,/dev/disk/by-id/scsi-0HC_Volume_102587536,16G,2.9G,85%
 
@@ -236,7 +252,7 @@ For example, if volume gets invalid data you will be able to find the volume nam
 Volumes starting with the `cache` prefix
 ========================================
 
-The first volume in list (sorted using Python `sorted() <https://docs.python.org/3/library/functions.html#sorted>`_ function), that starts with **cache** prefix is used for **default
+The first volume in the list (sorted using Python `sorted() <https://docs.python.org/3/library/functions.html#sorted>`_ function), that starts with **cache** prefix is used for **default
 caching**.
 
 **Default caching will cache all resources needed for startup and setup.**
@@ -288,21 +304,25 @@ The default caching on the ``cache`` volume includes the following:
 =======================
 
 To speed up package installation, you can cache downloaded `.deb` files and APT metadata by bind-mounting directories from a shared volume.
+See `Volume mount points <#-volume-mount-points>`_ for information about where volumes are mounted.
 
 **Caching of APT packages is done automatically during runner setup if one of the volumes starts with the cache prefix.** 
 
 :❗ Warning:
-   If you use a caching volume that starts with the ``cache`` prefix, this setup is done automatically — you do not need to perform these steps manually. See `Volumes starting with the cache prefix <#volumes-starting-with-the-cache-prefix>`_ for more information.
+   If you use a caching volume that starts with the ``cache`` prefix, this setup is done automatically — you do not need to perform these steps manually. 
+   See `Volumes starting with the cache prefix <#volumes-starting-with-the-cache-prefix>`_ for more information.
 
 
 Here is an example of how you can do it manually if you don't have any ``cache`` prefix volumes:
 
 .. code-block:: yaml
 
+    # Example of setting up APT package caching
     - name: Setup APT cache
       shell: bash
       run: |
         if [ -d "/mnt/cache" ]; then
+            # Define cache directories
             APT_ARCHIVES="/mnt/cache/apt-archives"
             APT_LISTS="/mnt/cache/apt-lists"
 
@@ -327,16 +347,19 @@ Here is an example of how you can do it manually if you don't have any ``cache``
 ==========================
 
 The easiest way to cache Python modules is by using a virtual environment (``venv``) and
-binding a cache volume folder to the ``venv`` directory.
+binding a cache volume folder to the ``venv`` directory. See `Volume mount points <#-volume-mount-points>`_ 
+for information about where volumes are mounted.
 
 For example:
 
 .. code-block:: yaml
 
+    # Example of setting up Python virtual environment caching
     - name: Setup Python cache
       shell: bash
       run: |
         if [ -d "/mnt/cache" ]; then
+            # Define Python cache directory
             PYTHON_CACHE_DIR="/mnt/cache/python3.12-venv"
             mkdir -p "$PYTHON_CACHE_DIR" "$PWD/venv"
             sudo mount --bind "$PYTHON_CACHE_DIR" "$PWD/venv"
@@ -366,11 +389,141 @@ To create and activate the virtual environment:
 🐳 Caching Docker images and build layers
 ==========================================
 
+Caching Docker images and build layers can be more or less tricky, depending on your use case.
+See `Volume mount points <#-volume-mount-points>`_ for information about where volumes are mounted.
+
+Here are some caching techniques that **do not work**:
+
+1. Creating symlinks from cache volume directories to ``/var/lib/docker`` directories.
+2. Using overlayfs for ``/var/lib/docker`` itself does not work as Docker relies on its own use of the overlayfs.
+3. Using plain ``cp`` command without the ``-a`` argument can break Docker.
+4. Not synchronizing ``/var/lib/docker/image`` and ``/var/lib/docker/overlay2`` folders
+   as the ``image`` folder contains metadata referencing contents in the ``overlay2`` and
+   expects the ``overlay2`` folder contents to be correct.
+
+Here are some caching techniques that work but not optimal:
+
+1. Using ``cp -a`` for setup and ``rsync -aH --delete`` for syncing back,
+   but the initial ``cp -a`` copy can be slow depending on the cache size.
+
++++++++++++++++++++++++++
+🍰 Simple Docker caching
++++++++++++++++++++++++++
+
+The simple use case is when you can get away with just mounting directory located to on the caching
+volume directly to ``/var/lib/docker``.
+
+This works under the following conditions:
+
+1. During runtime, you don't create very large volumes that live in ``/var/lib/docker/volumes``
+2. During runtime, you don't run containers and write excessively to the container filesystem
+   which Docker implements as a writable layer stored in ``/var/lib/docker/overlay2`` folder.
+
+If one of the above conditions is not meant, it will mean that the size of your caching volume
+will have to meet the peak image, volume, and filesystem size during jobs runtime.
+For heavy test regression jobs, this could mean very large caching volumes (e.g. 100GB or more)
+which could be very expensive especially with high concurrent job counts.
+
+Here is an example of how to setup Docker caching for the simple case,
+
+.. code-block:: yaml
+
+  - name: Setup Docker cache
+    shell: bash
+    run: |
+      if ! systemctl is-active --quiet docker; then
+          echo "Docker is not running, skipping Docker cache setup"
+          exit 0
+      fi
+
+      if [ -d "/mnt/cache" ]; then
+          DOCKER_CACHE_DIR="/mnt/cache/docker"
+          echo "Using docker cache directory: $DOCKER_CACHE_DIR"
+
+          echo "Stopping Docker to prepare cache"
+          sudo systemctl stop docker
+          sudo sync
+
+          # Create cache directory if it doesn't exist
+          sudo mkdir -p "$DOCKER_CACHE_DIR"
+
+          # Mount the cache directory to /var/lib/docker
+          sudo mount --bind "$DOCKER_CACHE_DIR" /var/lib/docker
+
+          sudo sync
+          sudo systemctl start docker
+      else
+          echo "No docker cache directory available, proceeding without caching"
+      fi
+
+and here an example syncing Docker job:
+
+.. code-block:: yaml
+
+  - name: Sync Docker cache
+    shell: bash
+    run: |
+      if ! command -v docker >/dev/null; then
+          echo "Docker is not installed, skipping cache sync"
+          exit 0
+      fi
+
+      if [ -d "/mnt/cache" ]; then
+          echo "Stopping containers and cleaning up..."
+          sudo docker stop $(sudo docker ps -q) || true
+          sudo docker rm -fv $(sudo docker ps -a -q) || true
+
+          echo "Removing all Docker volumes..."
+          sudo docker volume rm $(sudo docker volume ls -q) || true
+
+          echo "Stopping Docker daemon"
+          sudo systemctl stop docker
+          sudo sync
+
+          # Since we're using a direct bind mount, no sync is needed
+          # The cache is automatically updated as Docker writes to /var/lib/docker
+
+          sudo systemctl start docker
+      else
+          echo "/mnt/cache not available — skipping Docker cache sync"
+      fi
+
++++++++++++++++++++++++++++
+🧠 Advanced Docker caching
++++++++++++++++++++++++++++
+
+The advanced Docker caching is required when the runtime size is too large to
+just accommodate the jobs requirements by adjusting caching volume size.
+
+This means you have jobs that hit one of the following conditions that will
+prevent you from simply mounting cache directory to ``/var/lib/docker``.
+
+1. During runtime, you create very large volumes that live in ``/var/lib/docker/volumes``
+2. During runtime, you run containers and write excessively to the container filesystem
+   which Docker implements as a writable layer stored in ``/var/lib/docker/overlay2`` folder.
+
+Therefore, you must cache only contents from ``/var/lib/docker`` selectively.
+
+For achieving image and build layer caching we must cache the following:
+
+* ``/var/lib/docker/image`` - contains layers metadata (fully)
+* ``/var/lib/docker/buildkit`` - contains data for build kits (fully)
+* ``/var/lib/docker/overlay2`` - contains image and container layers (partially)
+
+It is the requirement to partially cache contents of the ``/var/lib/docker/overlay2`` that is tricky.
+
+However, it is possible to achieve efficient caching using the following technique:
+
+1. The ``image`` and ``buildkit`` folder can mounted from cache directly as these do not consume much space
+2. Before caching contents of ``overlay2`` folder, all containers must be stopped and removed.
+   Then we need to selectively ``rsync`` only the new folders while skipping folders that we
+   mounted during the setup. This has to be done on ``overlay2`` subfolder level.
+
 Here is an example how to setup Docker caching,
 
 .. code-block:: yaml
 
-- name: Setup Docker cache
+    - name: Setup Docker cache
       shell: bash
       run: |
         if ! systemctl is-active --quiet docker; then
@@ -469,11 +622,69 @@ Here is an example of syncing Docker cache,
             echo "/mnt/cache not available — skipping Docker cache sync"
         fi
 
+===============
+📊 Monitoring
+===============
+
+To monitor your Docker cache usage inside your workflow, you can use the following commands.
+See `Volume mount points <#-volume-mount-points>`_ for information about where volumes are mounted.
+
+.. code-block:: yaml
+
+    # Example of monitoring Docker cache usage
+    - name: 📊 Show Docker disk usage
+      if: always()
+      run: docker system df
+
+    - name: 📂 Show cache directory size
+      if: always()
+      run: du -sh /mnt/cache/docker
+
+    - name: 📦 Show Docker images
+      if: always()
+      run: docker images
+
+    - name: 🧹 Clean up unused images
+      if: always()
+      run: docker image prune -a -f
+
+    - name: 📋 Show Hetzner volumes
+      if: always()
+      run: |
+        if [ -f "/etc/hetzner-volumes" ]; then
+            echo "Hetzner volumes"
+            cat /etc/hetzner-volumes
+        fi
+
+    - name: 🧼 Clean up containers and volumes
+      if: always()
+      run: |
+        # Stop and remove all containers
+        echo "Stopping containers and cleaning up..."
+        docker stop $(docker ps -q) || true
+        docker rm -fv $(docker ps -a -q) || true
+        
+        # Remove all Docker volumes
+        echo "Removing all Docker volumes..."
+        docker volume rm $(docker volume ls -q) || true
+
+:❗ Warning:
+    Regularly monitor your cache size and implement cleanup strategies
+    to prevent the cache from growing too large. Always check Hetzner console periodically.
+
+To monitor your existing cache volumes:
+
+.. code-block:: bash
+
+   github-hetzner-runners list
+
+
 ==================
 📏 Volume resizing
 ==================
 
 All volumes are resized by default either by updating volume label or using the ``volume resize`` command.
+See `Volume lifecycle <#-volume-lifecycle>`_ for more information about volume management.
 
 :✋ Note:
    You can only increase volume size. Decreasing volume size is not supported.
@@ -503,17 +714,18 @@ and rerun your workflow.
 ========================
 
 By default, all caching volumes selected using the ``github-hetzner-runner-volume=active`` label which
-is added to each volume during creation.
+is added to each volume during creation. See `Volume lifecycle <#-volume-lifecycle>`_ for more information.
 
-You can use ``volumes deactivate`` command to change volume label to ``github-hetzner-runner-volume=inactive``.
+You can use ``volumes deactivate`` command to change volume label to ``github-hetzner-runner-volume=inactive``
+which will prevent the volume from being selected for attachment to a new server.
 
 :✋ Note:
-   Deactivating a volume does not dettach it from any currently bound server.
+   Deactivating a volume does not detach it from any currently bound server.
 
 The recommended procedure to deactivate the volume:
 
 1. Run the ``volumes deactivate`` command.
-2. If the volume is currently bound (check using the ``volumes list`` command), delete the server to which the volume is bound to dettach it.
+2. If the volume is currently bound (check using the ``volumes list`` command), delete the server to which the volume is bound to detach it.
 
 .. code-block:: bash
 
@@ -534,14 +746,15 @@ The recommended procedure to deactivate the volume:
 ========================
 
 You can use ``volumes activate`` command to change volume label back to ``github-hetzner-runner-volume=active``
-so that it will be available to be attached during the next scale up cycle after the volume was dettached using
-the ``volumes deactivate`` command (See `Volume deactivation <#-volume-deactivation>`_).
+so that it will be available to be attached during the next scale up cycle after the volume was detached using
+the ``volumes deactivate`` command. See `Volume deactivation <#-volume-deactivation>`_ and 
+`Volume lifecycle <#-volume-lifecycle>`_ for more information.
 
 .. code-block:: bash
 
     usage: github-hetzner-runners volumes activate [-h] [-n name] [-v name] [--id id] [--all]
 
-    Activate volumes.This will allow the volume to be attached to a new server.
+    Activate volumes. This will allow the volume to be attached to a new server.
 
     options:
     -h, --help            show this help message and exit
