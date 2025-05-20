@@ -123,6 +123,13 @@ Caching volumes follow a defined lifecycle tied to job execution and runner prov
    Volumes are attached **only when a new runner server is created**.  
    If a server is recyclable, it retains its attached volumes between jobs.
 
+:**Dettachment**:
+   Volumes are dettached automatically when server is deleted after which point they become available to
+   be automatically attached to a new server if they were not deactivated using the ``volumes deactivate`` command.
+
+:**Deactivation and activation**:
+   Volumes can be deactivated and activated using the ``volumes deactivate`` and ``volumes activate`` command.
+
 :**Resizing**:  
    Volumes can be resized:
      a. Automatically by updating the size in the volume label (e.g., from `-10GB` to `-50GB`)
