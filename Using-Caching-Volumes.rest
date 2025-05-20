@@ -19,7 +19,7 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
 * 🔄 `Volume lifecycle <#-volume-lifecycle>`_
 * 🎯 `Volume Assignment <#-volume-assignment>`_
 * 🎨 `Design Patterns <#-design-patterns>`_
-* ✏️ `Adding volume <#-adding-volume>`_
+* ✏️ `Adding volume <#%EF%B8%8F-adding-volume>`_
 * 📁 `Volume mount points <#-volume-mount-points>`_
 * 🧩 `Multiple volumes <#-multiple-volumes>`_
 * ⚙️ `The /etc/hetzner-volumes <#-the-etc-hetzner-volumes>`_
