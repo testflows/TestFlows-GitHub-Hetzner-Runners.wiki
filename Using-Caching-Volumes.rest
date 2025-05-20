@@ -168,7 +168,7 @@ For example, if volume gets invalid data you will be able to find the volume nam
 Volumes starting with the `cache` prefix
 ========================================
 
-The first volume in list (sorted using Python **sort()** function), that starts with **cache** prefix is used for **default
+The first volume in list (sorted using Python `sorted() <https://docs.python.org/3/library/functions.html#sorted>`_ function), that starts with **cache** prefix is used for **default
 caching**.
 
 **Default caching will cache all resources needed for startup and setup.**
