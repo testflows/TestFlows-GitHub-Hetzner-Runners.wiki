@@ -141,16 +141,20 @@ Caching volumes follow a defined lifecycle tied to job execution and runner prov
 
 :**Resizing**:  
    Volumes can be resized in two ways:
-     a. Automatically by updating the size in the volume label (e.g., from `-10GB` to `-50GB`)
-     b. Manually using the ``volumes resize`` command
+   
+   - Automatically by updating the size in the volume label (e.g., from `-10GB` to `-50GB`)
+   - Manually using the ``volumes resize`` command
+   
    Note that you can only increase volume size, not decrease it. See `Volume resizing <#-volume-resizing>`_ for more details.
 
 :**Reuse**:  
    Volumes are reused across jobs and runners, grouped by:
-     a. Cache volume name (the ``name`` part in the ``volume-<name>`` label)
-     b. Architecture (x86, arm)
-     c. OS image (flavor, version)
-     d. Location (e.g., `in-fsn1`, `in-nbg1`)
+   
+   - Cache volume name (the ``name`` part in the ``volume-<name>`` label)
+   - Architecture (x86, arm)
+   - OS image (flavor, version)
+   - Location (e.g., ``in-fsn1``, ``in-nbg1``)
+
    This grouping ensures compatibility and optimal performance.
 
 :**Deletion**:  
