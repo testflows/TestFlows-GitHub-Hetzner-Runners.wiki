@@ -631,7 +631,7 @@ Here is an example of syncing Docker cache,
 📊 Monitoring
 ===============
 
-To monitor your Docker cache usage inside your workflow, you can use the following commands.
+To monitor your cache volumes inside your workflow, here are some useful commands.
 See `Volume mount points <#-volume-mount-points>`_ for information about where volumes are mounted.
 
 .. code-block:: yaml
