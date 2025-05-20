@@ -213,6 +213,43 @@ The default caching on the ``cache`` volume includes the following:
    :See ``docker`` setup script: 
        `scripts/docker.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/docker.sh>`_
 
+=======================
+📦 Caching APT packages
+=======================
+
+To speed up package installation, you can cache downloaded `.deb` files and APT metadata by bind-mounting directories from a shared volume.
+
+:❗ Warning:
+   If you use a caching volume that starts with the ``cache`` prefix, this setup is done automatically — you do not need to perform these steps manually.
+
+
+Here is an example of how you can do it manually if you don't have any ``cache`` prefix volumes:
+
+.. code-block:: yaml
+
+    - name: Setup APT cache
+      shell: bash
+      run: |
+        if [ -d "/mnt/cache" ]; then
+            APT_ARCHIVES="/mnt/cache/apt-archives"
+            APT_LISTS="/mnt/cache/apt-lists"
+
+            # Create local and volume cache directories
+            sudo mkdir -p "$APT_ARCHIVES" "$APT_LISTS" \
+                         /var/cache/apt/archives /var/lib/apt/lists
+
+            # Bind mount volume-backed directories
+            sudo mount --bind "$APT_ARCHIVES" /var/cache/apt/archives
+            sudo mount --bind "$APT_LISTS" /var/lib/apt/lists
+
+            echo "APT cache directories mounted from volume:"
+            echo "  - $APT_ARCHIVES → /var/cache/apt/archives"
+            echo "  - $APT_LISTS → /var/lib/apt/lists"
+        else
+            echo "No APT cache volume available, proceeding without caching"
+        fi
+
+
 ==========================
 🐍 Caching Python modules
 ==========================
