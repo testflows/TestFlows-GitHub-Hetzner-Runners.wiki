@@ -36,45 +36,47 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 📌 Facts
 =========
 
-+----------------------------------------------------------------------------------------------------------------------------+
-| You can add from ``1`` to ``16`` volumes.                                                                                  |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volume size is from ``10GB`` to ``10240GB`` (10TB). If volume size is not specified, the default is ``10GB`` (the minimum).|                                                      
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are added using a runner label in the format                                                                       |
-| ``volume-<name_without_dashes>[-<size>GB]`` (size is optional).                                                            |
-+----------------------------------------------------------------------------------------------------------------------------+
-| First volume name starting with ``cache`` like ``volume-cache`` or ``volume-cache_artifacts``                              |
-| is used as for default caching.                                                                                            |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are resized automatically by updating a volume label or manually using the                                         |
-| ``volumes resize`` command.                                                                                                |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volume size is not taken into account during attach process:                                                               |
-|                                                                                                                            |
-| * Smaller volumes can be attached to runners requesting larger size and are automatically resized                          |
-| * Larger volumes can be attached to runners requesting smaller size                                                        |
-+----------------------------------------------------------------------------------------------------------------------------+
-| New volumes are created automatically when no existing one is available.                                                   |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are attached only when a new server is created and                                                                 |
-| recyclable servers keep their volumes attached.                                                                            |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volume name defines a group of physical Hetzner volumes.                                                                   |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are location, architecture, OS flavor, and OS version dependent based on server image attributes.                  |
-| Therefore, a new volume is created per location (e.g. servers `in-nbg1` can't use volumes from `in-fsn1`).                 |
-+----------------------------------------------------------------------------------------------------------------------------+
-| Volumes are never deleted automatically and must be deleted manually using ``volumes delete`` command.                     |                                                  
-+----------------------------------------------------------------------------------------------------------------------------+
-| Maximum number of volumes for a given volume-name group depends on the maximum number of concurrent jobs                   |
-| that request the same volume label.                                                                                        |
-+----------------------------------------------------------------------------------------------------------------------------+
-| All volumes are mounted to the **/mnt/<volume_name>** directory that is set by default to have                             |
-| ``ubuntu:ubuntu`` ownership.                                                                                               |
-+----------------------------------------------------------------------------------------------------------------------------+
-| The **/etc/hetzner-volumes** files contains information about all volumes mounted on the runner.                           |   
-+----------------------------------------------------------------------------------------------------------------------------+
+1. You can add from ``1`` to ``16`` volumes.
+
+2. Volume size ranges from ``10GB`` to ``10240GB`` (10TB).  
+   If the volume size is not specified, the default is ``10GB`` (the minimum).
+
+3. Volumes are added using a runner label in the format:  
+   ``volume-<name_without_dashes>[-<size>GB]`` (size is optional).
+
+4. If the **first volume name** starts with the ``cache`` prefix (e.g. ``volume-cache``, ``volume-cache_artifacts``),  
+   it is automatically used as the **default caching volume**.
+
+5. Volumes can be resized:
+   - Automatically, by updating a volume label (e.g. changing `-10GB` to `-100GB`)
+   - Manually, using the ``volumes resize`` command
+
+6. Volume size is **not considered** during the attach process:
+   - Smaller volumes can be attached to jobs requesting larger sizes and are automatically resized
+   - Larger volumes can be attached to jobs requesting smaller sizes
+
+7. New volumes are created automatically when no existing volume is available for the given label.
+
+8. Volumes are attached **only when a new server is created**.  
+   Recyclable servers keep their volumes attached between jobs.
+
+9. The **volume name defines a group** of physical Hetzner volumes.
+
+10. Volumes are **location-, architecture-, OS flavor-, and OS version-dependent**,  
+    based on the attributes of the server image.  
+    For example, a volume created for servers in ``in-nbg1`` cannot be used by servers in ``in-fsn1``.
+
+11. Volumes are **never deleted automatically**.  
+    You must manually delete unused volumes using the ``volumes delete`` command.
+
+12. The **maximum number of volumes per volume-name group** depends on the maximum number of concurrent jobs  
+    requesting the same volume label.
+
+13. All volumes are mounted to the ``/mnt/<volume_name>`` directory,  
+    with default ownership set to ``ubuntu:ubuntu``.
+
+14. The file ``/etc/hetzner-volumes`` contains metadata about all volumes mounted on the runner.
+
 
 =================
 ⚙️ Adding volume
