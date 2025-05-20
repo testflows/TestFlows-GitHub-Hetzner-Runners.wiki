@@ -362,6 +362,113 @@ To create and activate the virtual environment:
         source venv/bin/activate
         echo "PATH=$PATH" >> "$GITHUB_ENV"
 
+==========================================
+🐳 Caching Docker images and build layers
+==========================================
+
+Here is an example how to setup Docker caching,
+
+.. code-block:: yaml
+
+- name: Setup Docker cache
+      shell: bash
+      run: |
+        if ! systemctl is-active --quiet docker; then
+            echo "Docker is not running, skipping Docker cache setup"
+            exit 0
+        fi
+
+        if [ -f "/etc/hetzner-volumes" ]; then
+            echo "Hetzner volumes"
+            cat /etc/hetzner-volumes
+        fi
+
+        if [ -d "/mnt/cache" ]; then
+            DOCKER_CACHE_DIR="/mnt/cache/docker"
+            echo "Using docker cache directory: $DOCKER_CACHE_DIR"
+
+            echo "Stopping Docker to prepare cache"
+            sudo systemctl stop docker
+            sudo sync
+
+            if [ -d "$DOCKER_CACHE_DIR/overlay2" ]; then
+                echo "Restoring overlay2 from cache"
+                sudo rm -rf "/var/lib/docker/overlay2"
+                targets=$(sudo find "$DOCKER_CACHE_DIR/overlay2" -mindepth 1 -maxdepth 1)
+                if [ -z "$targets" ]; then
+                    echo "⚠️  No entries found in $DOCKER_CACHE_DIR/overlay2 — skipping"
+                else
+                    for target in $targets; do
+                        id=$(basename "$target")
+                        echo "Mounting $target to /var/lib/docker/overlay2/$id"
+                        sudo mkdir -p "/var/lib/docker/overlay2/$id"
+                        sudo mount --bind "$target" "/var/lib/docker/overlay2/$id"
+                        echo "/var/lib/docker/overlay2/$id" | sudo tee -a /etc/docker-cache-mounts > /dev/null
+                    done
+                fi
+            fi
+
+            for DIR in image buildkit; do
+                if [ -d "$DOCKER_CACHE_DIR/$DIR" ]; then
+                    echo "Restoring $DIR from cache"
+                    sudo rm -rf "/var/lib/docker/$DIR"
+                    sudo cp -a "$DOCKER_CACHE_DIR/$DIR" "/var/lib/docker/$DIR"
+                fi
+            done
+
+            sudo sync
+            sudo systemctl start docker
+        else
+            echo "No docker cache directory available, proceeding without caching"
+        fi
+
+Here is an example of syncing Docker cache,
+
+.. code-block:: yaml
+
+    - name: Sync Docker cache
+      shell: bash
+      run: |
+        if ! command -v docker >/dev/null; then
+            echo "Docker is not installed, skipping cache sync"
+            exit 0
+        fi
+
+        if [ -d "/mnt/cache" ]; then
+            echo "Stopping containers and cleaning up..."
+            sudo docker stop $(sudo docker ps -q) || true
+            sudo docker rm -fv $(sudo docker ps -a -q) || true
+
+            echo "Stopping Docker daemon"
+            sudo systemctl stop docker
+            sudo sync
+
+            echo "Syncing docker folders to cache"
+            sudo mkdir -p /mnt/cache/docker
+
+            if sudo test -d "/var/lib/docker/overlay2"; then
+                sudo mkdir -p /mnt/cache/docker/overlay2
+                targets=$(sudo find "/var/lib/docker/overlay2" -mindepth 1 -maxdepth 1)
+                if [ -z "$targets" ]; then
+                    echo "⚠️  No entries found in /var/lib/docker/overlay2 — skipping"
+                else
+                    for target in $targets; do
+                        id=$(basename "$target")
+                        if [ ! -f /etc/docker-cache-mounts ] || ! grep -Fxq "$target" /etc/docker-cache-mounts; then
+                            sudo rsync -aH --delete "$target/" /mnt/cache/docker/overlay2/$id/
+                        fi
+                    done
+                fi
+            fi
+
+            for DIR in image buildkit; do
+                sudo rsync -aH --delete /var/lib/docker/$DIR/ /mnt/cache/docker/$DIR/
+            done
+            sudo sync
+        else
+            echo "/mnt/cache not available — skipping Docker cache sync"
+        fi
+
 ==================
 📏 Volume resizing
 ==================
