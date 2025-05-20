@@ -433,4 +433,27 @@ Use the ``volumes delete`` command to delete volumes.
     --all                 delete all volumes
     -f, --force           force delete volumes even if they are attached to a server
 
+===========================
+🔒 Security considerations
+===========================
+
+When using caching volumes with self-hosted runners, it's important to understand the security implications:
+
+1. 
+   **Volumes are shared between runners and jobs**  
+     Caching volumes are persistent and may be reused by different runners across multiple jobs and workflows.  
+     As such, cached data is not isolated — one job may read from or write to a cache created by another.
+
+2. 
+   **Avoid using shared volumes with untrusted pull requests**  
+     If your repository accepts contributions from external contributors, **do not use shared caching volumes when running jobs triggered by untrusted pull requests**.  
+     These jobs could potentially read or overwrite cached files, leading to information disclosure or cache poisoning.
+
+For guidance, refer to GitHub's official documentation: `Security hardening for GitHub Actions — Self-hosted runners <https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions?learn=getting_started#hardening-for-self-hosted-runners>`_.
+
+:**Best practices**:
+  | Use separate cache volumes for trusted and untrusted workflows.
+  | Avoid mixing trusted and untrusted jobs in the same workflow.
+  | Apply strict job labels or filters to prevent cross-contamination between environments.
+  | Regularly audit volume contents and permissions if caching sensitive dependencies.
 
