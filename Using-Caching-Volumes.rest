@@ -46,7 +46,7 @@ The cache volumes are cumulative between runs unless explicitly cleaned up. You 
 3. Volumes are added using a runner label in the format:  
    ``volume-<name_without_dashes>[-<size>GB]`` (size is optional).
 
-4. If the **first volume name** starts with the ``cache`` prefix (e.g. ``volume-cache``, ``volume-cache_artifacts``),  
+4. If the **cache volume name** starts with the ``cache`` prefix (e.g. ``volume-cache``, ``volume-cache_artifacts``),  
    it is automatically used as the **default caching volume**.
 
 5. Volumes can be resized:
