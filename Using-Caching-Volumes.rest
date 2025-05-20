@@ -242,9 +242,58 @@ and rerun your workflow.
         runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
 
 
-=====================================
-🔴 Volume activation and deactivation
-=====================================
+========================
+🔴 Volume deactivation
+========================
+
+By default, all caching volumes selected using the ``github-hetzner-runner-volume=active`` label which
+is added to each volume during creation.
+
+You can use ``volumes deactivate`` command to change volume label to ``github-hetzner-runner-volume=inactive``.
+
+:✋ Note:
+   Deactivating a volume does not dettach it from any currently bound server.
+
+The procedure to deactivate the volume:
+
+1. Run the ``volumes deactivate`` command.
+2. If the volume is currently bound, delete the server to which the volume is bound to dettach it.
+
+.. code-block:: bash
+
+usage: github-hetzner-runners volumes deactivate [-h] [-n name] [-v name] [--id id] [--all]
+
+Deactivate volumes. This will prevent the volume to be attached to a new server.
+
+options:
+  -h, --help            show this help message and exit
+  -n name, --name name  deactivate all volumes matching name
+  -v name, --volume name
+                        deactivate by volume name
+  --id id               deactivate by volume id
+  --all                 deactivate all volumes
+
+========================
+🟢 Volume activation
+========================
+
+You can use ``volumes activate`` command to change volume label back to ``github-hetzner-runner-volume=active``
+so that it will be available to be attached during the next scale up cycle.
+
+.. code-block:: bash
+
+usage: github-hetzner-runners volumes activate [-h] [-n name] [-v name] [--id id] [--all]
+
+Activate volumes.This will allow the volume to be attached to a new server.
+
+options:
+  -h, --help            show this help message and exit
+  -n name, --name name  activate all volumes matching name
+  -v name, --volume name
+                        activate by volume name
+  --id id               activate by volume id
+  --all                 activate all volumes
+
 
 ====================
 📃 Listing volumes
