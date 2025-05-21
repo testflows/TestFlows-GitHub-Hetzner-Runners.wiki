@@ -5,9 +5,9 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
 
 :❗ Warning:
     **Volumes are not deleted automatically and can accumulate over time.**
-    Depending on your specific use case, the number of automatically created volumes can be very large.
-    Read this section carefully to understand how to properly configure and use caching volumes before using them.
-    Always monitor your costs using Hetzner console and use the ``volumes list`` and ``volumes delete`` commands to manage volumes.
+    Depending on your specific use case, the number of created volumes can be very large.
+    Read this section carefully to understand how to properly configure and use caching volumes.
+    Use the Hetzner console and the ``volumes list`` and ``volumes delete`` commands to manage them and control costs.
 
 =====================
 📚 Table of contents
