@@ -26,11 +26,10 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
 * 🏷️ `Volumes starting with the cache prefix <#%EF%B8%8F-volumes-starting-with-the-cache-prefix>`_
 * 📦 `Caching APT packages <#-caching-apt-packages>`_
 * 🐍 `Caching Python modules <#-caching-python-modules>`_
-* 🐳 `Caching Docker images and build layers <#-caching-docker-images-and-build-layers>`_
+* 🐳 `Caching Docker <#-caching-docker>`_
 * 📊 `Monitoring <#-monitoring>`_
 * 📏 `Volume resizing <#-volume-resizing>`_
-* 🔴 `Volume deactivation <#-volume-deactivation>`_
-* 🟢 `Volume activation <#-volume-activation>`_
+* 🔴 `Volume deactivation and activation <#-volume-deactivation-and-activation>`_
 * 📃 `Listing volumes <#-listing-volumes>`_
 * 🗑️ `Deleting volumes <#%EF%B8%8F-deleting-volumes>`_
 * 🔒 `Security considerations <#-security-considerations>`_
@@ -483,9 +482,9 @@ To create and activate the virtual environment:
         source venv/bin/activate
         echo "PATH=$PATH" >> "$GITHUB_ENV"
 
-==========================================
-🐳 Caching Docker images and build layers
-==========================================
+==================
+🐳 Caching Docker
+==================
 
 Caching Docker images and build layers can be more or less tricky, depending on your use case.
 See `Volume mount points <#-volume-mount-points>`_ for information about where volumes are mounted.
@@ -806,9 +805,9 @@ and rerun your workflow.
         runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
 
 
-========================
-🔴 Volume deactivation
-========================
+======================================
+🔴 Volume deactivation and activation
+======================================
 
 By default, all caching volumes selected using the ``github-hetzner-runner-volume=active`` label which
 is added to each volume during creation. See `Volume lifecycle <#-volume-lifecycle>`_ for more information.
@@ -838,9 +837,9 @@ The recommended procedure to deactivate the volume:
     --id id               deactivate by volume id
     --all                 deactivate all volumes
 
-========================
++++++++++++++++++++++
 🟢 Volume activation
-========================
++++++++++++++++++++++
 
 You can use ``volumes activate`` command to change volume label back to ``github-hetzner-runner-volume=active``
 so that it will be available to be attached during the next scale up cycle after the volume was detached using
