@@ -947,15 +947,15 @@ When using caching volumes with self-hosted runners, it's important to understan
 💰 Estimating costs
 =====================
 
-To estimate the costs for **maximum volume usage** (in GB) for your caching setup, use the following formula:
+To estimate the monthly costs for **maximum volume usage** (in GB) for your caching setup, use the following formula:
 
 .. code-block:: python
 
     max_volume_usage = 
-        peak_concurrent_jobs * \
-        total_volume_size_per_job_gb * \
-        num_locations * \ 
-        num_architectures * \
+        peak_concurrent_jobs *
+        total_volume_size_per_job_gb *
+        num_locations *
+        num_architectures *
         num_os_flavors
 
 Where:
@@ -980,10 +980,9 @@ Then,
 
 This means the service may provision up to 2000 GB of volume storage to cover the worst case.
 
-With the currest cost of €4.40 per month per 100 GB:
+With the current cost of €4.40 per month per 100 GB:
 
     **2000 / 100  x 4.40 = €88.00/per month**
-
 
 :✋ Note:
     Refer to the official pricing page for the most up-to-date storage rates: https://www.hetzner.com/cloud/.
