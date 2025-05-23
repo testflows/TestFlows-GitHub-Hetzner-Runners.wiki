@@ -33,6 +33,7 @@ as well as **improve pipeline stability** by minimizing dependency on repeatedly
 * 📃 `Listing volumes <#-listing-volumes>`_
 * 🗑️ `Deleting volumes <#%EF%B8%8F-deleting-volumes>`_
 * 🔒 `Security considerations <#-security-considerations>`_
+* 💰 `Estimating costs <#-estimating-costs>`_
 * 💸 `Reminder: monitor costs and cleanup <#-reminder-monitor-costs-and-cleanup>`_
 
 ============
@@ -941,6 +942,51 @@ When using caching volumes with self-hosted runners, it's important to understan
   - Avoid mixing trusted and untrusted jobs in the same workflow.
   - Apply strict job labels or filters to prevent cross-contamination between environments.
   - Regularly audit volume contents and permissions if caching sensitive dependencies.
+
+=====================
+💰 Estimating costs
+=====================
+
+To estimate the costs for **maximum volume usage** (in GB) for your caching setup, use the following formula:
+
+.. code-block:: python
+
+    max_volume_usage = 
+        peak_concurrent_jobs * \
+        total_volume_size_per_job_gb * \
+        num_locations * \ 
+        num_architectures * \
+        num_os_flavors
+
+Where:
+
+- **peak_concurrent_jobs**: the highest number of jobs that may run at the same time
+- **total_volume_size_per_job_gb**: sum of all volume sizes (in GB) that a single job may require
+- **num_locations**: number of Hetzner regions used (e.g., `fsn1`, `nbg1`)
+- **num_architectures**: number of CPU architectures (e.g., `x86`, `arm`)
+- **num_os_flavors**: number of OS flavor + version combinations (e.g., Ubuntu 22.04, Debian 12)
+
+For example, if you expect:
+
+- peak_concurrent_jobs = 10
+- total_volume_size_per_job_gb = 50
+- num_locations = 2
+- num_architectures = 2
+- num_os_flavors = 1
+
+Then,
+
+    **max_volume_usage** = **10 x 50 x 2 x 2 x 1** = 2000 (GB).
+
+This means the service may provision up to 2000 GB of volume storage to cover the worst case.
+
+With the currest cost of €4.40 per month per 100 GB:
+
+    **2000 / 100  x 4.40 = €88.00/per month**
+
+
+:✋ Note:
+    Refer to the official pricing page for the most up-to-date storage rates: https://www.hetzner.com/cloud/.
 
 =======================================
 💸 Reminder: monitor costs and cleanup
