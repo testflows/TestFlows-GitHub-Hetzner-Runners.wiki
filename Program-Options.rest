@@ -110,10 +110,10 @@ The following options are supported:
   maximum time to wait for the server to be in the running state, default: *180* sec
 
 * **--scale-up-interval sec**
-  scale-up service interval, default: *15* sec
+  scale-up service interval, default: *60* sec
 
 * **--scale-down-interval sec**
-  scale-down service interval, default: *15* sec
+  scale-down service interval, default: *60* sec
 
 * **--debug**
   enable debugging mode, default: *False*
