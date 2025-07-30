@@ -39,6 +39,9 @@ where,
 * **count** specifies the count of how many runners should be created for the group
 * **replenish_immediately** specifies if the sandby runners should be replenished as soon as they become busy after picking up a job; default: true
 
+:✋ Note:
+  The **self-hosted** label must be specified.
+
 For example,
 
 :config.yaml:
@@ -47,6 +50,7 @@ For example,
       config:
          standby_runners:
             - labels:
+               - self-hosted
                - type-cx21
               count: 2
               replenish_immediately: true
