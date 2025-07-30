@@ -33,6 +33,7 @@ where,
             server_name: "my-github-hetzner-runners-service"
          standby_runners:
             - labels:
+               - self-hosted
                - type-cx22
               count: 2
               replenish_immediately: true
