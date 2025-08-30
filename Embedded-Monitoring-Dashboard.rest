@@ -22,7 +22,7 @@ The dashboard can be accessed using the following commands:
 Example
 -------
 
-Below is a live demonstration of the dashboard monitoring runners for the `altinity/clickhouse-regression <https://github.com/altinity/clickhouse-regression>`_ project.
+Below is a demonstration of the dashboard monitoring runners for the `altinity/clickhouse-regression <https://github.com/altinity/clickhouse-regression>`_ project.
 
 .. image:: https://raw.githubusercontent.com/testflows/TestFlows-GitHub-Hetzner-Runners/master/docs/images/embedded-monitoring-dashboard.gif
    :align: center
