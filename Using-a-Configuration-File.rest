@@ -13,6 +13,10 @@ pass the path to the configuration file explicitly using the **-c path, --config
 The YAML configuration file supports special syntax to specify the value of a property as the value of the environment variable using
 the **${ENV_VAR_NAME}** syntax.
 
+:✋ Note:
+    Bash-style parameter expansion (e.g. ``${VAR:-default}``, ``${VAR:=value}``) is **not supported**.
+    Only simple substitutions of the form ``${VAR}`` are recognized.
+
 For example,
 
 .. code-block:: bash
