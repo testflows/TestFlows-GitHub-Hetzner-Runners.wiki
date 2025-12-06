@@ -1,15 +1,26 @@
-You can specify a custom runner server setup script using the **--scripts** option which
-can be used to specify a path to the folder that contains all your custom runner server scripts.
+You can specify a custom runner server setup script using the **--scripts** option to specify
+a path to the folder that contains all your custom runner server scripts.
 
-For example, you can create a local folder called `scripts` and add your custom `setup.sh`
-that will overwrite the default `setup.sh` script that is defined in
-`testflows/github/hetzner/runners/scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_.
+:❗Important:
+   When using a custom scripts folder with the **--scripts** option, you must include **all** required **setup** and **startup** scripts including any scripts used by default
+   (`setup.sh`, `startup-x64.sh`, `startup-arm64.sh`) plus your additional custom scripts. The application looks for scripts
+   only in that folder, and missing scripts will cause errors. Copy the default scripts from the repository:
+   
+   * `scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_
+   * `scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+   * `scripts/startup-arm64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_
+
+--------------------------------------
+Setting Up Custom Scripts
+--------------------------------------
+
+For example, create a local folder called `scripts`:
 
 ```bash
 mkdir scripts
 ```
 
-Then, inside the `scripts` folder you can place your custom `setup.sh`. For example,
+Then, copy all required setup and startup scripts from the repository and customize the `setup.sh` script as needed. For example,
 
 :scripts/setup.sh:
    .. code-block:: bash
@@ -38,9 +49,8 @@ You can apply your custom scripts using the **--scripts** option as follows:
 Job Specific Custom Setup Script
 --------------------------------------
 
-The default server setup script is **setup.sh**. However, you can use the **setup-{name}** label to
-select any custom script inside the `scripts` directory that you can specify using the **--scripts** option.
-Where the `{name}` shall match the `{name}.sh` file inside the `scripts` folder.
+The default server setup script is **setup.sh**. However, you can use the **setup-{name}** label to select any custom script
+inside the `scripts` directory, where `{name}` matches the `{name}.sh` file inside the `scripts` folder.
 
 :✋ Note:
    Note the `.sh` extension is assumed for the script `{name}`.
