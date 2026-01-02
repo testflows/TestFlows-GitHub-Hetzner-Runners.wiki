@@ -17,7 +17,7 @@ Where **{name}** is *ipv4* or *ipv6*.
   .. code-block:: yaml
 
      job-name:
-        runs-on: [self-hosted, type-cx22, net-ipv6, setup-ipv6]
+        runs-on: [self-hosted, type-cx23, net-ipv6, setup-ipv6]
 
 :❗Warning:
    The public `NAT64 service <https://nat64.net/>`_ is intended only for lightweight network traffic. For production use,

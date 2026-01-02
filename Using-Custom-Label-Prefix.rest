@@ -38,5 +38,5 @@ labels instead.
 
 ```yaml
 job-name:
-  runs-on: [self-hosted, my-type-cpx11]
+  runs-on: [self-hosted, my-type-cpx22]
 ```

@@ -32,13 +32,13 @@ where,
          github_token: ${GITHUB_TOKEN}
          github_repository: ${GITHUB_REPOSITORY}
          hetzner_token: ${HETZNER_TOKEN}
-         default_server_type: cx22
+         default_server_type: cx23
          cloud:
             server_name: "my-github-hetzner-runners-service"
          standby_runners:
             - labels:
                - self-hosted
-               - type-cx22
+               - type-cx23
               count: 2
               replenish_immediately: true
 

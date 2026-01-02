@@ -42,7 +42,7 @@ Here's an example of a project configuration file:
    hetzner:
      token: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
    runner:
-     type: "cx22"
+     type: "cx23"
      location: "fsn1"
      network: "default"
    ssh:

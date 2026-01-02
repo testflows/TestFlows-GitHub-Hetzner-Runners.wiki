@@ -274,7 +274,7 @@ The label format is ``volume-{name_without_dashes}[-{size}GB]``, where:
     # Example of a job using a caching volume
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache-20GB]
 
 :✋ Note:
     Jobs that use the same volume name will share the same volume group irrespective of the volume size.
@@ -291,10 +291,10 @@ If ``build`` and ``archive`` jobs run in parallel, and there are enough runners 
     # Example of jobs sharing the same volume group
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache]
 
       archive:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache-20GB]
 
 ===========================
 📁 Volume mount points
@@ -320,7 +320,7 @@ You can specify multiple caching volumes for a single job runner by adding multi
 
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-10GB, volume-artifacts-20GB]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache-10GB, volume-artifacts-20GB]
 
 ================================
 ⚙️ The ``/etc/hetzner-volumes``
@@ -366,13 +366,13 @@ For example,
 
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache]
 
 .. code-block:: yaml
 
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache_custom_name]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache_custom_name]
 
 The default caching on the ``cache`` volume includes the following:
 
@@ -794,7 +794,7 @@ For example,
 
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache]
 
 To resize the volume ``cache`` from the default ``10GB`` to ``20GB``, update the label from ``volume-cache`` to ``volume-cache-20GB``
 and rerun your workflow.
@@ -803,7 +803,7 @@ and rerun your workflow.
 
     jobs:
       build:
-        runs-on: [self-hosted, type-cpx31, setup-docker, volume-cache-20GB]
+        runs-on: [self-hosted, type-cpx32, setup-docker, volume-cache-20GB]
 
 
 ======================================

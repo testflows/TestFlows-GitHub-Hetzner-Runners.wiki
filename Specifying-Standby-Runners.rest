@@ -51,6 +51,6 @@ For example,
          standby_runners:
             - labels:
                - self-hosted
-               - type-cx21
+               - type-cx23
               count: 2
               replenish_immediately: true

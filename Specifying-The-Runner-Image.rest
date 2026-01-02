@@ -18,7 +18,7 @@ For example, for `x86`:
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-system-ubuntu-20.04]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-x86-system-ubuntu-20.04]
 
 
 :docker-ce app:
@@ -26,7 +26,7 @@ For example, for `x86`:
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-app-docker-ce]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-x86-app-docker-ce]
 
 :snapshot:
    For snapshots, specify **description** as the name. Snapshot descriptions
@@ -35,7 +35,7 @@ For example, for `x86`:
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-x86-snapshot-snapshot_description]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-x86-snapshot-snapshot_description]
 
 For example, for `arm`:
 
@@ -44,17 +44,17 @@ For example, for `arm`:
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm-system-ubuntu-20.04]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-arm-system-ubuntu-20.04]
 
    ✅ Available: >= 1.9, you can also use `arm64` or `aarch64` aliases:
 
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm64-system-ubuntu-20.04]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-arm64-system-ubuntu-20.04]
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-aarch64-system-ubuntu-20.04]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-aarch64-system-ubuntu-20.04]
 
 
 
@@ -64,17 +64,17 @@ For example, for `arm`:
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm-app-docker-ce]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-arm-app-docker-ce]
 
    ✅ Available: >= 1.9, you can also use `arm64` or `aarch64` aliases:
 
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm64-app-docker-ce]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-arm64-app-docker-ce]
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-aarch64-app-docker-ce]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-aarch64-app-docker-ce]
 
 :snapshot:
    For snapshots, specify **description** as the name. Snapshot descriptions
@@ -83,14 +83,14 @@ For example, for `arm`:
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm-snapshot-snapshot_description]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-arm-snapshot-snapshot_description]
 
    ✅ Available: >= 1.9, you can also use `arm64` or `aarch64` aliases:
 
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-arm64-snapshot-snapshot_description]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-arm64-snapshot-snapshot_description]
 
       job-name:
-         runs-on: [self-hosted, type-cx22, in-fsn1, image-aarch64-snapshot-snapshot_description]
+         runs-on: [self-hosted, type-cx23, in-fsn1, image-aarch64-snapshot-snapshot_description]

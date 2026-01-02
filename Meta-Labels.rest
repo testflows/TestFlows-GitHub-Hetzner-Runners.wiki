@@ -18,16 +18,16 @@ More than one meta label can be defined.
 :⚠️ Warning:
    **Composite label values for `type-` and `in-` do not work inside meta labels.**
 
-   | ✅ ``--meta-label test-x86 "self-hosted,type-cx22,type-cpx11"`` — works  
-   | ❌ ``--meta-label test-x86 "self-hosted,type-cx22-cpx11"`` — **does not work**
+   | ✅ ``--meta-label test-x86 "self-hosted,type-cx23,type-cpx22"`` — works  
+   | ❌ ``--meta-label test-x86 "self-hosted,type-cx23-cpx22"`` — **does not work**
 
 :✋ Note:
    The meta label is not replaced but expanded to include itself and any labels that are defined for it.
 
-   For example, ``--meta-label test-x86 "self-hosted,type-cx22,type-cpx11"``
+   For example, ``--meta-label test-x86 "self-hosted,type-cx23,type-cpx22"``
 
    | ``runs-on: [test-x86]`` — is expanded to
-   | ``runs-on: [self-hosted, test-x86, type-cx22, type-cpx11]``
+   | ``runs-on: [self-hosted, test-x86, type-cx23, type-cpx22]``
 
 ================================================================
 Interaction with **--label-prefix** and **--with-label** options
@@ -44,13 +44,13 @@ Examples
  
   ```bash
   github-hetzner-runners --meta-label test-arm "self-hosted,type-cax21,image-arm-system-ubuntu-22.04" --meta-label test-x86 "self- 
-  hosted,type-cpx21,image-x86-system-ubuntu-22.04"
+  hosted,type-cpx22,image-x86-system-ubuntu-22.04"
   ```
 
   will define the following two meta labels:
 
   *  **test-arm** that will map to `[test-arm, self-hosted, type-cax21, image-arm-system-ubuntu-22.04]`
-  *  **test-x86** that will map to `[test-x86, self-hosted, type-cpx21, image-x86-system-ubuntu-22.04]`
+  *  **test-x86** that will map to `[test-x86, self-hosted, type-cpx22, image-x86-system-ubuntu-22.04]`
 
   Once meta labels are defined, you can use them to request a runner with the corresponding labels.
 
@@ -77,7 +77,7 @@ Examples
 
   ```yaml
   job-name:
-    runs-on: [test-x86, self-hosted, type-cpx21, image-x86-system-ubuntu-22.04]
+    runs-on: [test-x86, self-hosted, type-cpx22, image-x86-system-ubuntu-22.04]
   ```
 
 * You can make `self-hosted` to be a meta label to include your custom defaults for server type, server image and location.

@@ -90,7 +90,7 @@ Available options for the **create** command
   Specifies the server's location.
 
 - **-t, --type**  
-  The server type, default: *cpx11*.
+  The server type, default: *cx23*.
 
 - **-i, --image**  
   Specifies the base server image's architecture, type, and name or description.  

@@ -48,11 +48,11 @@ the **setup** and **startup** scripts.
 
 :Server Type:
 
-   The default server type is **cx22** which is an Intel, 2 vCPU, 2GB RAM shared-cpu x64 instance.
+   The default server type is **cx23** which is 2 vCPU, 4GB RAM shared-cpu x64 instance.
 
    You can specify different x64 server instance type by using the **type-{name}** runner label.
    The **{name}** must be a valid `Hetzner Cloud <https://www.hetzner.com/cloud>`_
-   server type name such as *cx22*, *cpx21* etc.
+   server type name such as *cx23*, *cpx22* etc.
 
    For example, to use an AMD, 3 vCPU, 4GB RAM shared-cpu x64 instance, you can define the **runs-on**
    as follows:
@@ -60,7 +60,7 @@ the **setup** and **startup** scripts.
    .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cpx21]
+         runs-on: [self-hosted, type-cpx22]
 
 :Server Location:
 

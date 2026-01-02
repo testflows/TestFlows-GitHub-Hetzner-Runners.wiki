@@ -47,7 +47,7 @@ The following options are supported:
   public SSH key file, default: *~/.ssh/id_rsa.pub*
 
 * **--default-type name**
-  default runner server type name, default: *cx22*
+  default runner server type name, default: *cx23*
 
 * **--default-location name**
   default runner server location name, default: *not specified*
@@ -206,7 +206,7 @@ The following options are supported:
           deployment server location, default: *ash*
 
         * **-t name, --type name**
-          deployment server type, default: *cpx11*
+          deployment server type, default: *cx23*
 
         * **-i architecture:type:name_or_description, --image architecture:type:name_or_description**
           deployment server image type and name or description,
@@ -383,7 +383,7 @@ The following options are supported:
           server location
         
         * **-t name, --type name**
-          server type, default: *cpx11*
+          server type, default: *cx23*
         
         * **-i architecture:type:name_or_description, --image architecture:type:name_or_description**
           base server image type and name or description,

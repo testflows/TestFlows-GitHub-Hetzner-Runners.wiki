@@ -10,7 +10,7 @@ For example,
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cx22, in-fsn1]
+      runs-on: [self-hosted, type-cx23, in-fsn1]
 
 ------------------
 Multiple Locations
@@ -28,7 +28,7 @@ For example, to try *nbg1* first, and if that's not available, fall back to *fsn
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cx22, in-nbg1, in-fsn1]
+      runs-on: [self-hosted, type-cx23, in-nbg1, in-fsn1]
 
 
 :✅ Available:
@@ -58,17 +58,17 @@ For example, to try *nbg1* first, and if that's not available, fall back to *fsn
       ]
 
 When combined with multiple server types, the system will try each server type first, then each location for that server type.
-For example, if you specify locations *nbg1* and *fsn1* with server types *cx22* and *cpx11*,
+For example, if you specify locations *nbg1* and *fsn1* with server types *cx23* and *cpx22*,
 the system will try them in this order:
 
-1. *cx22* in *nbg1*
-2. *cx22* in *fsn1*
-3. *cpx11* in *nbg1*
-4. *cpx11* in *fsn1*
+1. *cx23* in *nbg1*
+2. *cx23* in *fsn1*
+3. *cpx22* in *nbg1*
+4. *cpx22* in *fsn1*
 
 Here's an example configuration:
 
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cx22, type-cpx11, in-nbg1, in-fsn1]
+      runs-on: [self-hosted, type-cx23, type-cpx22, in-nbg1, in-fsn1]

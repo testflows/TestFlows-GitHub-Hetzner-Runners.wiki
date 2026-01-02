@@ -2,14 +2,14 @@
 x64 Runners
 -----------
 
-The default server type is **cx22**, which is an Intel, 2 vCPU, 2GB RAM shared-cpu x64 instance.
+The default server type is **cx23**, which is 2 vCPU, 4GB RAM shared-cpu x64 instance.
 
 :✋ Note:
    You can use the **--default-type** option to set a different default server type.
 
 You can specify different x64 server instance type by using the **type-{name}** runner label.
 The **{name}** must be a valid `Hetzner Cloud server type <https://www.hetzner.com/cloud>`_
-name such as *cx22*, *cpx21* etc.
+name such as *cx23*, *cpx22* etc.
 
 For example, to use an AMD, 3 vCPU, 4GB RAM shared-cpu x64 instance, you can define the **runs-on**
 as follows:
@@ -17,13 +17,13 @@ as follows:
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cpx21]
+      runs-on: [self-hosted, type-cpx22]
 
 -------------
 ARM64 Runners
 -------------
 
-The default server type is **cx22**, which is an Intel, 2 vCPU, 2GB RAM shared-cpu x64 instance.
+The default server type is **cx23**, which is 2 vCPU, 4GB RAM shared-cpu x64 instance.
 Therefore, in order to use ARM64 runners, you must specify the ARM64 server instance type by using the **type-{name}** runner label.
 The **{name}** must be a valid `ARM64 Hetzner Cloud server type <https://www.hetzner.com/cloud>`_
 name such as *cax11*, *cax21* etc. which correspond to the Ampere Altra, 2 vCPU, 4GB RAM and
@@ -49,12 +49,12 @@ You can specify multiple server types that will be tried in order, with each ser
 This is useful when you want to have fallback options if your preferred server type is not available.
 The server types will be tried in the order they are specified.
 
-For example, to try a *cx22* server first, and if that's not available, fall back to a *cpx11* server:
+For example, to try a *cx23* server first, and if that's not available, fall back to a *cpx22* server:
 
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cx22, type-cpx11]
+      runs-on: [self-hosted, type-cx23, type-cpx32]
 
 :✅ Available:
     >= 1.9, you can also use a composite label value:
@@ -65,13 +65,13 @@ For example, to try a *cx22* server first, and if that's not available, fall bac
     .. code-block:: yaml
 
       job-name:
-         runs-on: [self-hosted, type-cx22-cpx11]
+         runs-on: [self-hosted, type-cx23-cpx22]
 
     A composite label value will be treated as a meta-label and expanded to:
 
     .. code-block:: yaml
        
-       runs-on: [type-cx22-cpx11, type-cx22, type-cpx11]
+       runs-on: [type-cx23-cpx22, type-cx23, type-cpx22]
 
     This is useful when building the **runs-on** labels dynamically, for example:
     
@@ -84,17 +84,17 @@ For example, to try a *cx22* server first, and if that's not available, fall bac
 
 You can also combine multiple server types with multiple locations.
 In this case, the system will try each server type first, then each location for that server type.
-For example, if you specify locations *nbg1* and *fsn1* with server types *cpx21* and *cx22*, the system will try them in this order:
+For example, if you specify locations *nbg1* and *fsn1* with server types *cpx22* and *cx23*, the system will try them in this order:
 
-1. *cx22* in *nbg1*
-2. *cx22* in *fsn1*
-3. *cpx11* in *nbg1*
-4. *cpx11* in *fsn1*
+1. *cx23* in *nbg1*
+2. *cx23* in *fsn1*
+3. *cpx22* in *nbg1*
+4. *cpx22* in *fsn1*
 
 Here's an example configuration:
 
 .. code-block:: yaml
 
    job-name:
-      runs-on: [self-hosted, type-cx22, type-cpx11, in-nbg1, in-fsn1]
+      runs-on: [self-hosted, type-cx23, type-cpx22, in-nbg1, in-fsn1]
 
