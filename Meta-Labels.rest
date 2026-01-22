@@ -5,7 +5,7 @@ Using Meta Labels
 Meta labels can be used to define custom runner labels that will be
 expanded to include itself as well as any other supported labels, such as:
 
-* `type-{name}`. See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
+* `type-{name}`. See `Specifying The Runner Type <Specifying-The-Runner-Type>`_.
 * `in-{name}`. See `Specifying The Runner Location <Specifying-The-Runner-Location>`_.
 * `net-{name}`. See `Specifying The Runner Network <Specifying-The-Runner-Network>`_.
 * `image-{architecture}-{type}-{name}`. See `Specifying The Runner Image <Specifying-The-Runner-Image>`_.
@@ -36,6 +36,10 @@ Interaction with **--label-prefix** and **--with-label** options
 - The **--label-prefix** option is checked **after** the meta labels have been expanded.
 - The **--with-label** option is checked **before** the meta labels are expanded.
 
+:✋ Note:
+    When using ``--label-prefix``, both the meta label name and its values must include the prefix.
+
+
 ========
 Examples
 ========
@@ -43,8 +47,7 @@ Examples
 * You can define `test-arm` and `test-x86` meta labels to provide x86 and ARM runners with the specific server type and image.
  
   ```bash
-  github-hetzner-runners --meta-label test-arm "self-hosted,type-cax21,image-arm-system-ubuntu-22.04" --meta-label test-x86 "self- 
-  hosted,type-cpx22,image-x86-system-ubuntu-22.04"
+  github-hetzner-runners --meta-label test-arm "self-hosted,type-cax21,image-arm-system-ubuntu-22.04" --meta-label test-x86 "self-hosted,type-cpx22,image-x86-system-ubuntu-22.04"
   ```
 
   will define the following two meta labels:
@@ -80,14 +83,21 @@ Examples
     runs-on: [test-x86, self-hosted, type-cpx22, image-x86-system-ubuntu-22.04]
   ```
 
-* You can make `self-hosted` to be a meta label to include your custom defaults for server type, server image and location.
+* You can make `self-hosted` a meta label to include your custom defaults for server type, server image and location.
 
   ```bash
-  github-hetzner-runners  --meta-label self-hosted type-cax21,image-arm-system-ubuntu-22.04,in-hel1
+  github-hetzner-runners --meta-label self-hosted "type-cax21,image-arm-system-ubuntu-22.04,in-hel1"
   ```
 
-* You can use meta label to define proper server image for ARM server types given that the default image is for x86.
+* You can use a meta label to define proper server image for ARM server types given that the default image is for x86.
 
   ```bash
-  github-hetzner-runners  --meta-label type-cax21 image-arm-system-ubuntu-22.04
+  github-hetzner-runners --meta-label type-cax21 "image-arm-system-ubuntu-22.04"
   ```
+
+* You can use meta labels with ``--label-prefix``.
+
+  ```bash
+  github-hetzner-runners --label-prefix "my-" --meta-label my-test-x86 "my-type-cx53,my-type-cpx62,my-image-x86-system-ubuntu-22.04"
+  ```
+
