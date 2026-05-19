@@ -1,0 +1,57 @@
+:✋ Note:
+   By default, recycled servers are rebuilt by reinstalling the image, so **recycle.sh** is not used.
+   The recycle script is only executed when no-rebuild mode is enabled using the
+   **--recycle-without-rebuild on** option. See `Recycling Powered‐Off Servers Without Rebuild <Recycling-Powered-Off-Servers-Without-Rebuild>`_ for details.
+
+You can specify a custom runner server recycle script using the **--scripts** option to specify
+a path to the folder that contains all your custom runner server scripts.
+
+:❗Important:
+   When using a custom scripts folder with the **--scripts** option, you must include **all** required **setup**, **startup**, and **recycle** scripts including any scripts used by default
+   (`setup.sh`, `startup-x64.sh`, `startup-arm64.sh`, `recycle.sh`) plus your additional custom scripts. The application looks for scripts
+   only in that folder, and missing scripts will cause errors. Copy the default scripts from the repository:
+
+   * `scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_
+   * `scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+   * `scripts/startup-arm64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_
+   * `scripts/recycle.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/recycle.sh>`_
+
+--------------------------------------
+Setting Up Custom Scripts
+--------------------------------------
+
+For example, create a local folder called `scripts`:
+
+.. code-block:: bash
+
+   mkdir scripts
+
+Then, copy all required scripts from the repository and customize the `recycle.sh` script as needed.
+
+You can apply your custom scripts using the **--scripts** option together with **--recycle-without-rebuild on** as follows:
+
+.. code-block:: bash
+
+    github-hetzner-runners --recycle-without-rebuild on --scripts ./scripts
+
+--------------------------------------
+Job Specific Custom Recycle Script
+--------------------------------------
+
+The default server recycle script is **recycle.sh**. However, you can use the **recycle-{name}** label to select any custom script
+inside the `scripts` directory, where `{name}` matches the `{name}.sh` file inside the `scripts` folder.
+
+:✋ Note:
+   Note the `.sh` extension is assumed for the script `{name}`.
+
+For example,
+
+.. code-block:: bash
+
+   scripts/
+   scripts/docker-cleanup.sh
+
+.. code-block:: yaml
+
+   job-name:
+      runs-on: [self-hosted, recycle-docker-cleanup]

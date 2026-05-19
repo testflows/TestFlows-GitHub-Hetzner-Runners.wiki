@@ -16,9 +16,9 @@ Setting Up Custom Scripts
 
 For example, create a local folder called `scripts`:
 
-```bash
-mkdir scripts
-```
+.. code-block:: bash
+
+   mkdir scripts
 
 Then, copy all required setup and startup scripts from the repository and customize the `setup.sh` script as needed. For example,
 
@@ -57,10 +57,10 @@ inside the `scripts` directory, where `{name}` matches the `{name}.sh` file insi
 
 For example,
 
-```bash
-scripts/
-scripts/custom.sh
-```
+.. code-block:: bash
+
+   scripts/
+   scripts/custom.sh
 
 .. code-block:: yaml
 

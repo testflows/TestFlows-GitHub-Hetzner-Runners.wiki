@@ -7,6 +7,11 @@ that runs for a few minutes. Instead, after completing a job, the server is powe
 and if it can be recycled, it is rebuilt from scratch by reinstalling the image
 thus providing a clean environment for the next job.
 
+:✋ Note:
+   If you are running a trusted single-tenant setup, you can speed up recycling by skipping
+   the image rebuild entirely. See `Recycling Powered‐Off Servers Without Rebuild <Recycling-Powered-Off-Servers-Without-Rebuild>`_
+   for details.
+
 Powered-off servers are marked as recyclable by changing their name to **github-hetzner-runner-recycle-{uid}**.
 
 Recyclable servers are deleted when they reach their end of life period

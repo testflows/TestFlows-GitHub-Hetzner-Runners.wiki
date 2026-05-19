@@ -1,0 +1,96 @@
+By default, when a powered-off server is recycled for a new job, it is rebuilt from scratch
+by reinstalling the image. This guarantees a clean environment but takes time and
+prevents any pre-installed tools or caches from carrying over between jobs.
+
+If you are running a trusted single-tenant setup and want faster recycling,
+you can enable no-rebuild mode using the **--recycle-without-rebuild {on,off}** option.
+In this mode, instead of rebuilding the image, the server is simply powered on and a
+**recycle.sh** cleanup script is executed before the runner is registered for the next job.
+
+:❗Warning:
+   No-rebuild mode is intended for **trusted single-tenant** setups only. Because the server
+   is not rebuilt between jobs, any state left by the previous job may be visible to the next job.
+   This includes leftover files, secrets or credentials written to disk, installed or modified packages,
+   cached Docker images and containers, and any other persistent changes made by the job.
+   Even with a thorough **recycle.sh**, it is difficult to guarantee a fully clean environment.
+   **Do not use this mode if your runners execute code from untrusted sources or if jobs
+   from different security contexts share the same runner pool.**
+
+To enable no-rebuild recycling:
+
+.. code-block:: bash
+
+   github-hetzner-runners --recycle-without-rebuild on
+
+Or in your configuration file:
+
+.. code-block:: yaml
+
+   config:
+     recycle_without_rebuild: true
+
+--------------------------------------
+The recycle.sh Script
+--------------------------------------
+
+When no-rebuild mode is enabled, **recycle.sh** is mandatory and is executed on the server
+after it powers on and before the runner registers for the next job. Use it to clean up
+any state left by the previous job.
+
+:❗Important:
+   **recycle.sh** must exist in the scripts folder when **--recycle-without-rebuild on** is set.
+   If using the default scripts folder (no **--scripts** option), the default **recycle.sh**
+   that ships with the package is used automatically. If using a custom **--scripts** folder,
+   you must include **recycle.sh** in that folder or the service will fail to create runners.
+   See `Specifying The Custom Runner Server Recycle Script <Specifying-The-Custom-Runner-Server-Recycle-Script>`_ for details.
+
+By default, **recycle.sh** ships with the package and performs no cleanup actions.
+This is intentional: the minimum viable cleanup depends on what your jobs actually do,
+so you decide what goes in it.
+
+--------------------------------------
+Using a Custom Recycle Script
+--------------------------------------
+
+To use a custom **recycle.sh**, place it in a scripts folder and pass that folder
+with the **--scripts** option:
+
+.. code-block:: bash
+
+   github-hetzner-runners --recycle-without-rebuild on --scripts ./scripts
+
+:❗Important:
+   When using a custom scripts folder with the **--scripts** option, you must include **all**
+   required scripts — not just **recycle.sh**. Copy the default scripts from the repository
+   and add your **recycle.sh** alongside them:
+
+   * `scripts/setup.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/setup.sh>`_
+   * `scripts/startup-x64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-x64.sh>`_
+   * `scripts/startup-arm64.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/startup-arm64.sh>`_
+   * `scripts/recycle.sh <https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/blob/main/testflows/github/hetzner/runners/scripts/recycle.sh>`_
+
+--------------------------------------
+Job-Specific Custom Recycle Script
+--------------------------------------
+
+The default recycle script is **recycle.sh**. However, you can select a different script
+per job using the **recycle-{name}** label, where **{name}** matches a **{name}.sh** file
+inside the scripts folder.
+
+:✋ Note:
+   The `.sh` extension is assumed for the script `{name}`.
+
+For example,
+
+.. code-block:: bash
+
+   scripts/
+   scripts/recycle.sh
+   scripts/docker-cleanup.sh
+
+A job that needs Docker cleanup can select the appropriate recycle script:
+
+.. code-block:: yaml
+
+   job-name:
+     runs-on: [self-hosted, recycle-docker-cleanup]
