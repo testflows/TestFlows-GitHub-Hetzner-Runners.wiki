@@ -27,6 +27,12 @@ The following options are supported:
 * **-r {on,off}, --recycle {on,off}**
   turn on or off recycling of powered-off servers, either 'on' or 'off', default: *on*
 
+* **--recycle-without-rebuild {on,off}** (✅ New in >= 1.10)
+  recycle powered-off servers by powering them on and running the recycle script instead of rebuilding the image, either 'on' or 'off', default: *off*
+
+* **--recycle-grace-period sec** (✅ New in >= 1.10)
+  minimum time in seconds a server must be in recycled state before it can be deleted at end-of-life, default: *1200* (20 minutes)
+
 * **--end-of-life minutes**
   number of minutes in an hour (60 minutes) period after which a recyclable server
   is considered to have reached its end of life and thus is deleted; default: *50*

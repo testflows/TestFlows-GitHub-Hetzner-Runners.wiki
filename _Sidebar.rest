@@ -5,7 +5,7 @@
 * `Basic Configuration <Basic-Configuration>`_
 * `Specifying the Maximum Number of Runners <Specifying-the-Maximum-Number-of-Runners>`_
 * `Specifying the Maximum Number of Runners Used in Workflow a Run <Specifying-the-Maximum-Number-of-Runners-Used-in-Workflow-a-Run>`_
-* `Recycling Powered‐Off Servers <Recycling-Powered‐Off-Servers>`_
+* `Recycling Powered‐Off Servers <Recycling-Powered-Off-Servers>`_
 * `Skipping Jobs <Skipping-Jobs>`_
 * `Using Custom Label Prefix <Using-Custom-Label-Prefix>`_
 * `Jobs That Require the Docker Engine <Jobs-That-Require-the-Docker-Engine>`_

@@ -9,8 +9,7 @@ thus providing a clean environment for the next job.
 
 :✋ Note:
    If you are running a trusted single-tenant setup, you can speed up recycling by skipping
-   the image rebuild entirely. See `Recycling Powered‐Off Servers Without Rebuild <Recycling-Powered-Off-Servers-Without-Rebuild>`_
-   for details.
+   the image rebuild entirely. See `Recycling Powered‐Off Servers Without Rebuild <Recycling-Powered-Off-Servers-Without-Rebuild>`_ for details.
 
 Powered-off servers are marked as recyclable by changing their name to **github-hetzner-runner-recycle-{uid}**.
 
@@ -24,6 +23,23 @@ considered to have reached its end of life and is deleted because it has only *1
 left in the current hour period.
 However, if the server is running for 2 hours and 30 minutes, then it could potentially
 has 30 minutes of life left, and it will be kept around to be available for recycling.
+
+--------------------------------------
+Recycle Grace Period
+--------------------------------------
+
+Even when a server reaches its end of life, it will not be deleted immediately if it has not yet
+been in the recycled state long enough. The **--recycle-grace-period** option sets the minimum
+number of seconds a server must remain in the recycled state before it becomes eligible for
+deletion at end-of-life. It is enabled by default at *1200* seconds (20 minutes). Set it to *0*
+to disable the grace period. This gives a freshly recycled server a chance to be picked up
+for a new job before being removed.
+
+:✋ Note:
+   The grace period and end-of-life work together as two independent gates. Both conditions
+   must be satisfied before a recycled server is deleted: it must have reached its end-of-life
+   minute within the current hour **and** been in the recycled state for at least
+   **--recycle-grace-period** seconds.
 
 Sometimes a job might need a server that does not match any recyclable servers,
 if the maximum number of runners has been reached, then by default, one of the recyclable servers
